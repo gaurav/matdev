@@ -37,3 +37,8 @@ def test_catalog_on_fake_repo(tmp_path):
     subprocess.run([sys.executable, "-m", "matdev.cli", "report", str(out)], check=True)
     assert "src/calc.py::sub" in (out / "README.md").read_text()
     assert (out / "index.html").exists() and (out / "tests.md").exists()
+    # issue drafting works for both function and module ids
+    r = subprocess.run([sys.executable, "-m", "matdev.cli", "issue", str(out), "src/calc.py::sub"], capture_output=True, text=True, check=True)
+    assert r.stdout.startswith("gh issue create --repo ") and "'Add tests for src/calc.py::sub'" in r.stdout
+    r = subprocess.run([sys.executable, "-m", "matdev.cli", "issue", str(out), "src/calc.py"], capture_output=True, text=True, check=True)
+    assert "- `sub`" in r.stdout and "- `add`" not in r.stdout
