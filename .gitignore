@@ -1,0 +1,6 @@
+# /data/ is a scratch directory.
+/data/
+.venv/
+__pycache__/
+*.egg-info/
+.matdev/

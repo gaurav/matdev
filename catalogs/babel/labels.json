@@ -1,0 +1,2974 @@
+{
+ "src/LabeledID.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Defines an immutable LabeledID tuple (identifier + label) with custom equality, ordering, hashing, and string representation."
+ },
+ "src/LabeledID.py::LabeledID.__eq__": {
+  "model": "claude-sonnet-5",
+  "summary": "Checks equality by comparing only the identifier field, ignoring the label, and requiring the other object be a LabeledID."
+ },
+ "src/LabeledID.py::LabeledID.__gt__": {
+  "model": "claude-sonnet-5",
+  "summary": "Compares two LabeledIDs by identifier string ordering to support sorting."
+ },
+ "src/LabeledID.py::LabeledID.__hash__": {
+  "model": "claude-sonnet-5",
+  "summary": "Hashes a LabeledID using only its identifier, so equal-identifier instances hash the same regardless of label."
+ },
+ "src/LabeledID.py::LabeledID.__repr__": {
+  "model": "claude-sonnet-5",
+  "summary": "Formats the LabeledID as a parenthesized 'identifier,label' string for display/debugging."
+ },
+ "src/assess_compendia.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Generates completeness and cluster-composition reports for identifier compendia files against source id files."
+ },
+ "src/assess_compendia.py::assess": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a compendium file and writes a report of cluster counts, size distribution, and identifier-type composition per cluster."
+ },
+ "src/assess_compendia.py::assess_completeness": {
+  "model": "claude-sonnet-5",
+  "summary": "Checks that every identifier from input files appears in at least one compendium and reports any missing ones."
+ },
+ "src/assess_compendia.py::makecountset": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a frozenset of (prefix, count) pairs summarizing identifier prefixes in a single cluster record."
+ },
+ "src/babel_utils.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Shared utility library for Babel's identifier-normalization pipeline: downloads, state caching, CURIE/clique merging, and compendium/synonym file writing."
+ },
+ "src/babel_utils.py::StateDB.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Opens (or creates) a SQLite-backed key-value cache file in the download directory for resumable pipeline state."
+ },
+ "src/babel_utils.py::StateDB.get": {
+  "model": "claude-sonnet-5",
+  "summary": "Fetches a cached value by key from the SQLite cache table, returning None if absent."
+ },
+ "src/babel_utils.py::StateDB.initialize_db": {
+  "model": "claude-sonnet-5",
+  "summary": "Creates the SQLite cache table on first use of a new StateDB file."
+ },
+ "src/babel_utils.py::StateDB.put": {
+  "model": "claude-sonnet-5",
+  "summary": "Inserts a key-value pair into the SQLite cache table and commits."
+ },
+ "src/babel_utils.py::ThrottledRequester.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Sets the minimum delay between successive HTTP requests to avoid overwhelming external APIs like eutils."
+ },
+ "src/babel_utils.py::ThrottledRequester.get": {
+  "model": "claude-sonnet-5",
+  "summary": "Sleeps if needed to respect the throttle interval, then performs a GET request and reports whether it waited."
+ },
+ "src/babel_utils.py::ThrottledRequester.get_json": {
+  "model": "claude-sonnet-5",
+  "summary": "Retries throttled GET requests up to 100 times until a JSON response is successfully parsed."
+ },
+ "src/babel_utils.py::choose_preferred_name": {
+  "model": "claude-sonnet-5",
+  "summary": "Picks the best display label for a clique using type-specific prefix boosting, length demotion, and synonym filtering."
+ },
+ "src/babel_utils.py::clean_sets": {
+  "model": "claude-sonnet-5",
+  "summary": "Removes ambiguous cross-referenced values that appear in more than one merge group from a dict of value lists."
+ },
+ "src/babel_utils.py::dump_dict": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes a dictionary to a tab-separated file in the download directory."
+ },
+ "src/babel_utils.py::dump_dicts": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes a mapping's key-value pairs to a tab-separated file in the download directory."
+ },
+ "src/babel_utils.py::dump_sets": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes each item of an iterable to its own line in an output file."
+ },
+ "src/babel_utils.py::filter_out_non_unique_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Strips identifiers that appear in more than one input set, keeping only per-set unique terms."
+ },
+ "src/babel_utils.py::get_numerical_curie_suffix": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a CURIE's suffix as an integer for numeric sorting, returning None if non-numeric."
+ },
+ "src/babel_utils.py::get_prefixes": {
+  "model": "claude-sonnet-5",
+  "summary": "Groups a list of identifiers into a dict keyed by CURIE prefix."
+ },
+ "src/babel_utils.py::get_user_agent": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds the User-Agent header string used for outbound HTTP requests, embedding the build branch."
+ },
+ "src/babel_utils.py::glom": {
+  "model": "claude-sonnet-5",
+  "summary": "Merges pairwise equivalence groups into larger identifier sets while rejecting merges that violate uniqueness or close-match constraints."
+ },
+ "src/babel_utils.py::make_local_name": {
+  "model": "claude-sonnet-5",
+  "summary": "Resolves a filename (optionally under a subpath) to an absolute path inside the configured download directory, creating dirs as needed."
+ },
+ "src/babel_utils.py::norm": {
+  "model": "claude-sonnet-5",
+  "summary": "Referenced in the function list but not present in the shown module source, so its behavior cannot be assessed."
+ },
+ "src/babel_utils.py::parse_rdf_literal": {
+  "model": "claude-sonnet-5",
+  "summary": "Strips SPARQL literal quoting/language tags from a pyoxigraph string to yield the plain value."
+ },
+ "src/babel_utils.py::pull_via_ftp": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads a file over FTP, optionally decompressing gzip data, either returning it or saving it locally."
+ },
+ "src/babel_utils.py::pull_via_urllib": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads a URL via urllib with retry logic, redirect handling, Cloudflare-challenge detection, and optional gzip decompression/verification."
+ },
+ "src/babel_utils.py::pull_via_wget": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads (optionally recursively) a file or directory via the wget CLI, with resume/timestamping rules and gzip decompression/verification."
+ },
+ "src/babel_utils.py::raise_if_cloudflare_challenge": {
+  "model": "claude-sonnet-5",
+  "summary": "Detects a Cloudflare bot-challenge response header and raises immediately instead of allowing a useless retry."
+ },
+ "src/babel_utils.py::read_badxrefs": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a badxrefs input file into a set of subject/object CURIE pairs, validating line format strictly."
+ },
+ "src/babel_utils.py::read_identifier_file": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a tab-delimited identifier list file into identifiers plus an optional CURIE-to-type hint map."
+ },
+ "src/babel_utils.py::reduce_to_most_specific_tree_codes": {
+  "model": "claude-sonnet-5",
+  "summary": "Filters a set of hierarchy codes down to the most specific ones using dot-delimited tree-number ancestry."
+ },
+ "src/babel_utils.py::remove_overused_xrefs": {
+  "model": "claude-sonnet-5",
+  "summary": "Drops cross-reference targets claimed by multiple sources (optionally scoped to given prefixes) to avoid spurious merges."
+ },
+ "src/babel_utils.py::sort_identifiers_with_boosted_prefixes": {
+  "model": "claude-sonnet-5",
+  "summary": "Sorts identifiers so those matching a priority prefix list come first, in that list's order."
+ },
+ "src/babel_utils.py::write_compendium": {
+  "model": "claude-sonnet-5",
+  "summary": "Core pipeline step that builds and writes compendium and synonym JSONL files (with labels, IC, descriptions, taxa) for a set of cliques."
+ },
+ "src/categories.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Defines string constants for OWL and Biolink category/class IRIs used to identify entity types across the Babel codebase; no functions to test."
+ },
+ "src/createcompendia/anatomy.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds the anatomy Babel compendia by collecting anatomy identifiers/xrefs from UBERON, CL, GO, EMAPA, MESH, UMLS, NCIT and Wikidata, clustering them into typed equivalence cliques."
+ },
+ "src/createcompendia/anatomy.py::_anatomy_concord_pair_filter": {
+  "model": "claude-sonnet-5",
+  "summary": "Rejects a UMLS<->GO xref pair unless both CURIEs are already known identifiers, to exclude obsolete GO terms pulled in via UMLS."
+ },
+ "src/createcompendia/anatomy.py::_emapa_descendants": {
+  "model": "claude-sonnet-5",
+  "summary": "Queries UberGraph for all EMAPA CURIEs reachable from a root via part_of and subClassOf closures."
+ },
+ "src/createcompendia/anatomy.py::_make_anatomy_concord_pair_filter": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a closure-based concord filter that drops pairs listed in the bad-xrefs file (in either order) before applying the standard UMLS/GO filter."
+ },
+ "src/createcompendia/anatomy.py::_make_anatomy_concord_pair_filter._filter": {
+  "model": "claude-sonnet-5",
+  "summary": "Inner filter function checking a concord pair against the bad-pairs set, then delegating to the general anatomy pair filter."
+ },
+ "src/createcompendia/anatomy.py::_obo_id_roots": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the sorted list of (root CURIE, biolink type) pairs for a source, combining its root and subtype roots."
+ },
+ "src/createcompendia/anatomy.py::build_anatomy_obo_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes UBERON, GO, CL and EMAPA xref concord files and their provenance metadata for the anatomy pipeline."
+ },
+ "src/createcompendia/anatomy.py::build_anatomy_umls_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds UMLS-to-other-ontology anatomy concords using MRCONSO data and writes provenance metadata."
+ },
+ "src/createcompendia/anatomy.py::build_compendia": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads concords/identifiers, clusters into cliques, types each clique, and writes the final anatomy compendium files."
+ },
+ "src/createcompendia/anatomy.py::build_emapa_obo_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes EMAPA xref concords by walking the part_of hierarchy instead of subClassOf, since EMAPA is a partonomy."
+ },
+ "src/createcompendia/anatomy.py::build_wikidata_cell_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Queries Wikidata via SPARQL for UMLS<->CL cell mappings, filters to unique pairs, and writes the concord plus metadata."
+ },
+ "src/createcompendia/anatomy.py::classify_anatomy_clique": {
+  "model": "claude-sonnet-5",
+  "summary": "Picks the biolink type for one clique by trusting GO/CL/UBERON/EMAPA typing first, then falling back to majority vote with tie-breaking."
+ },
+ "src/createcompendia/anatomy.py::compute_cliques_for_impact_report": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads anatomy identifier and concord files and computes the union-find clique state without writing compendia, shared by the real build and impact reports."
+ },
+ "src/createcompendia/anatomy.py::create_typed_sets": {
+  "model": "claude-sonnet-5",
+  "summary": "Groups equivalence sets by their classified biolink type, raising an error if any clique can't be typed."
+ },
+ "src/createcompendia/anatomy.py::remove_overused_xrefs_dict": {
+  "model": "claude-sonnet-5",
+  "summary": "Removes xrefs that appear in more than one identifier's list, mutating the input dict in place."
+ },
+ "src/createcompendia/anatomy.py::write_cl_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes Cell Ontology identifiers and their biolink types to an ids file."
+ },
+ "src/createcompendia/anatomy.py::write_emapa_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Collects EMAPA anatomy identifiers via UberGraph part_of traversal and writes each with its biolink type, handling subtype overrides."
+ },
+ "src/createcompendia/anatomy.py::write_go_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes Gene Ontology cellular_component identifiers and their biolink types to an ids file."
+ },
+ "src/createcompendia/anatomy.py::write_mesh_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes MESH anatomy-tree identifiers mapped to biolink types (anatomical entity, cell, cellular component)."
+ },
+ "src/createcompendia/anatomy.py::write_ncit_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes NCIT anatomy, cell, and component identifiers, excluding several unwanted subhierarchies like genomic locus."
+ },
+ "src/createcompendia/anatomy.py::write_obo_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Thin wrapper delegating to obo.write_obo_ids with the anatomy type precedence order applied."
+ },
+ "src/createcompendia/anatomy.py::write_uberon_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes UBERON anatomy identifiers and their biolink types to an ids file."
+ },
+ "src/createcompendia/anatomy.py::write_umls_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes UMLS anatomy semantic-type identifiers mapped to biolink types using an MRSTY file."
+ },
+ "src/createcompendia/cell_line.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a cell-line identifier compendium by merging equivalent IDs from an input file and writing a clustered output file."
+ },
+ "src/createcompendia/cell_line.py::build_compendia": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads cell-line identifiers from a file, clusters equivalent IDs together, and writes the resulting compendium to disk."
+ },
+ "src/createcompendia/chemicals.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds the Babel chemical identifier compendia by ingesting, typing, and cross-referencing chemical data from many sources (ChEBI, PubChem, MeSH, UNII, DrugBank, DrugCentral, UniChem, UMLS, RxNorm, GtoPdb, Wikidata)."
+ },
+ "src/createcompendia/chemicals.py::build_chemical_rxnorm_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds RxNorm-to-chemical equivalence sets from UMLS CONSO data for MeSH/DrugBank sources; worth testing for correct prefix mapping."
+ },
+ "src/createcompendia/chemicals.py::build_chemical_umls_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds UMLS-to-chemical equivalence sets from MRCONSO for MeSH/DrugBank/RxNorm sources; worth testing for correct prefix mapping."
+ },
+ "src/createcompendia/chemicals.py::build_compendia": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads types, untyped sets, and food/extract evidence, then types and writes the final chemical compendium files; core orchestration worth integration testing."
+ },
+ "src/createcompendia/chemicals.py::build_drugcentral_relations": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a DrugCentral cross-reference file into xref triples using a fixed prefix map; simple parsing logic worth a unit test."
+ },
+ "src/createcompendia/chemicals.py::build_untyped_compendia": {
+  "model": "claude-sonnet-5",
+  "summary": "Combines UniChem sets, identifier files, and concordance files via glom into untyped equivalence sets and a type file; core merge logic worth testing."
+ },
+ "src/createcompendia/chemicals.py::check_chebi_sdf_keys": {
+  "model": "claude-sonnet-5",
+  "summary": "Validates that all expected ChEBI SDF tags are present in parsed data, failing fast on silent renames; high-value to test given documented past incident."
+ },
+ "src/createcompendia/chemicals.py::combine_unichem": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads UniChem per-source concordance files, deduplicates/glomsthem into chemical sets, and writes them as JSONL; worth testing for prefix validation and glom logic."
+ },
+ "src/createcompendia/chemicals.py::create_typed_sets": {
+  "model": "claude-sonnet-5",
+  "summary": "Assigns a biolink type to each equivalence set of chemical identifiers using PubChem type voting, majority vote, and food/extract evidence; complex branching logic that merits thorough testing."
+ },
+ "src/createcompendia/chemicals.py::create_typed_sets.assign": {
+  "model": "claude-sonnet-5",
+  "summary": "Inner helper that picks the most preferred type between a voted type and food/extract evidence and adds the set to that type's bucket; covered indirectly by testing create_typed_sets."
+ },
+ "src/createcompendia/chemicals.py::create_typed_sets.evidence_for": {
+  "model": "claude-sonnet-5",
+  "summary": "Inner helper that returns the food/extract type evidence associated with a set of identifiers; covered indirectly by testing create_typed_sets."
+ },
+ "src/createcompendia/chemicals.py::get_mesh_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Filters the MeSH registry to CAS and UNII registry-number xrefs for known MeSH IDs; worth testing the CAS/UNII classification branching."
+ },
+ "src/createcompendia/chemicals.py::get_type_from_smiles": {
+  "model": "claude-sonnet-5",
+  "summary": "Classifies a SMILES string as a molecular mixture or small molecule based on presence of a period; simple, high-value one-liner to test."
+ },
+ "src/createcompendia/chemicals.py::get_wikipedia_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Queries Wikidata's SPARQL endpoint for CHEBI-MeSH pairs and writes them as xrefs; network-dependent, worth testing the pair-filtering logic separately."
+ },
+ "src/createcompendia/chemicals.py::is_cas": {
+  "model": "claude-sonnet-5",
+  "summary": "Checks whether a string matches the CAS registry number format (three numeric dash-separated parts); simple, high-value to test given many callers rely on it."
+ },
+ "src/createcompendia/chemicals.py::make_chebi_relations": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses ChEBI SDF and cross-reference files into xrefs and secondary-ID properties, with per-source empty-output validation; complex, high-risk logic warranting thorough tests."
+ },
+ "src/createcompendia/chemicals.py::make_gtopdb_relations": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses GtoPdb ligand file into Ligand ID/InChIKey xref pairs; simple parsing worth a unit test."
+ },
+ "src/createcompendia/chemicals.py::make_pubchem_cas_concord": {
+  "model": "claude-sonnet-5",
+  "summary": "Extracts CAS-formatted synonyms from a PubChem synonyms file into xrefs; worth testing is_cas integration and output format."
+ },
+ "src/createcompendia/chemicals.py::make_pubchem_mesh_concord": {
+  "model": "claude-sonnet-5",
+  "summary": "Maps PubChem IDs to MeSH IDs via shared labels, keeping only the first (best) match per PubChem ID; worth testing dedup and label-filtering logic."
+ },
+ "src/createcompendia/chemicals.py::parse_smifile": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a GtoPdb-style SMILES TSV file with header validation into identifier/type pairs; worth testing header validation and column lookup errors."
+ },
+ "src/createcompendia/chemicals.py::read_chebi_lookup_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Maps id to name for wanted rows of a ChEBI lookup table, raising if expected names are missing; worth testing the missing-name failure path."
+ },
+ "src/createcompendia/chemicals.py::read_inchikeys": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads UniChem's structure file into a dict of UCI to InChIKey CURIEs; simple parsing worth a unit test for header validation."
+ },
+ "src/createcompendia/chemicals.py::read_partial_unichem": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a JSONL file of chemical sets into a dict mapping each element to its containing set; worth testing basic reconstruction logic."
+ },
+ "src/createcompendia/chemicals.py::split_chebi_sdf_values": {
+  "model": "claude-sonnet-5",
+  "summary": "Splits semicolon-delimited ChEBI SDF tag values across possibly multiple lines into a clean list; worth testing given documented correctness risk."
+ },
+ "src/createcompendia/chemicals.py::write_chebi_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Queries UberGraph for ChEBI chemical subclasses and assigns biolink types (mixture, peptide, racemate, etc.) based on subclass membership and SMILES; worth testing type-assignment branching."
+ },
+ "src/createcompendia/chemicals.py::write_chemical_ids_from_labels_and_smiles": {
+  "model": "claude-sonnet-5",
+  "summary": "Combines a label file and SMILES file to assign a biolink type to each identifier; worth testing the type-assignment fallback path."
+ },
+ "src/createcompendia/chemicals.py::write_drugbank_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Extracts DrugBank IDs from a UniChem reference file, deduplicating and validating the header; worth testing the dedup and header-check logic."
+ },
+ "src/createcompendia/chemicals.py::write_drugcentral_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes DrugCentral identifiers with a type derived from an optional SMILES column; simple branching worth a unit test."
+ },
+ "src/createcompendia/chemicals.py::write_gtopdb_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Thin wrapper calling parse_smifile with GtoPdb-specific column names; low-risk, minimal test value beyond parse_smifile's own tests."
+ },
+ "src/createcompendia/chemicals.py::write_mesh_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a MeSH tree-to-biolink-type mapping for chemicals (with protein-subtree exclusions) and writes MeSH chemical IDs; worth testing the mapping construction logic."
+ },
+ "src/createcompendia/chemicals.py::write_pubchem_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Merges sorted PubChem label and SMILES files by ID to assign types, handling gaps where no SMILES exists; worth testing the merge/gap-handling logic."
+ },
+ "src/createcompendia/chemicals.py::write_rxnorm_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Defines UMLS semantic-type groups for RxNorm chemicals/drugs and delegates ID writing to umls.write_rxnorm_ids; worth testing the type-map construction."
+ },
+ "src/createcompendia/chemicals.py::write_umls_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Defines UMLS semantic-type groups for chemicals/drugs and delegates ID writing to umls.write_umls_ids; worth testing the type-map construction."
+ },
+ "src/createcompendia/chemicals.py::write_unichem_concords": {
+  "model": "claude-sonnet-5",
+  "summary": "Splits a UniChem reference file into per-source xref files against InChIKeys, validating headers and detecting embedded/double prefixes; worth testing prefix-stripping and empty-source failure paths."
+ },
+ "src/createcompendia/chemicals.py::write_unii_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Filters UNII records to exclude whole organisms, writing the rest as chemical entity IDs; worth testing the organism-exclusion filter."
+ },
+ "src/createcompendia/diseasephenotype.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds the disease/phenotypic-feature identifier compendia by merging cross-references from MONDO, HP, MP, DOID, EFO, UMLS, MESH, NCIT, OMIM into typed cliques."
+ },
+ "src/createcompendia/diseasephenotype.py::build_compendium": {
+  "model": "claude-sonnet-5",
+  "summary": "Runs the full pipeline (load concords/ids, glom into cliques, type them, write compendium files) \u2014 top-level entry point worth an integration-style test."
+ },
+ "src/createcompendia/diseasephenotype.py::build_disease_doid_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes DOID cross-reference concords using configured prefix renames, worth testing that renames/metadata are applied correctly."
+ },
+ "src/createcompendia/diseasephenotype.py::build_disease_efo_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds EFO concords from an OWL file while excluding MP xref targets, worth testing the exclusion behavior."
+ },
+ "src/createcompendia/diseasephenotype.py::build_disease_obo_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Fetches HP/MONDO/MP xref and close-match sets from UberGraph and writes them plus provenance metadata, worth testing per-source filtering logic."
+ },
+ "src/createcompendia/diseasephenotype.py::build_disease_umls_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds UMLS concords restricted to disease-valid OMIM/NCIT ids, worth testing the good_ids filtering."
+ },
+ "src/createcompendia/diseasephenotype.py::classify_disease_clique": {
+  "model": "claude-sonnet-5",
+  "summary": "Picks a biolink type for one clique via MONDO/HP/MP precedence then majority vote, core classification logic worth unit tests."
+ },
+ "src/createcompendia/diseasephenotype.py::compute_cliques_for_impact_report": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads ids/concords, applies bad-xref and overuse filtering, glomms into cliques, and splits mutually exclusive prefixes \u2014 central merge logic worth thorough testing."
+ },
+ "src/createcompendia/diseasephenotype.py::create_typed_sets": {
+  "model": "claude-sonnet-5",
+  "summary": "Groups cliques by classified biolink type and drops untypeable ones, worth testing the drop/logging path."
+ },
+ "src/createcompendia/diseasephenotype.py::get_xref_prefix_map": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a source's xref rename map from config, validating target prefixes are known \u2014 worth testing the validation error."
+ },
+ "src/createcompendia/diseasephenotype.py::split_mutually_exclusive_cliques": {
+  "model": "claude-sonnet-5",
+  "summary": "Splits cliques that mix disjoint prefix groups (e.g. HP/MP) into separate cliques, tricky in-place mutation logic worth unit tests."
+ },
+ "src/createcompendia/diseasephenotype.py::write_efo_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes EFO disease/phenotype/measurement identifiers from an OWL file, worth a smoke test of id/type mapping."
+ },
+ "src/createcompendia/diseasephenotype.py::write_hp_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes HP phenotype identifiers via an ontology walk, simple wrapper with low test priority."
+ },
+ "src/createcompendia/diseasephenotype.py::write_mesh_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes MESH disease/phenotype identifiers for a fixed set of tree codes, worth testing the code-to-type mapping."
+ },
+ "src/createcompendia/diseasephenotype.py::write_mondo_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes MONDO disease identifiers via an ontology walk, simple wrapper with low test priority."
+ },
+ "src/createcompendia/diseasephenotype.py::write_mp_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes MP mammalian phenotype identifiers via an ontology walk, simple wrapper with low test priority."
+ },
+ "src/createcompendia/diseasephenotype.py::write_ncit_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes NCIT disease/phenotype identifiers via an ontology walk, simple wrapper with low test priority."
+ },
+ "src/createcompendia/diseasephenotype.py::write_obo_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Thin wrapper delegating to obo.write_obo_ids with a fixed type order, trivial and low test priority."
+ },
+ "src/createcompendia/diseasephenotype.py::write_omim_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses an OMIM file and writes only phenotype-type entries as disease ids, worth testing the phenotype-filter logic."
+ },
+ "src/createcompendia/diseasephenotype.py::write_phenotype_taxa": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes a taxa file assigning a fixed NCBITaxon to every id in an ids file, worth testing the validation and file-format handling."
+ },
+ "src/createcompendia/diseasephenotype.py::write_umls_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes UMLS disease/phenotype identifiers filtered by semantic type and a bad-id blocklist, worth testing the type-mapping and blocklist behavior."
+ },
+ "src/createcompendia/drugchemical.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds RxNorm/UMLS/PubChem relationship files and conflates drug and chemical cliques into a combined DrugChemical conflation output."
+ },
+ "src/createcompendia/drugchemical.py::_validate_and_apply_manual_concords": {
+  "model": "claude-sonnet-5",
+  "summary": "Validates manually supplied concord pairs against known compendium CURIEs and appends the normalized, valid pairs to a shared list."
+ },
+ "src/createcompendia/drugchemical.py::build_conflation": {
+  "model": "claude-sonnet-5",
+  "summary": "Orchestrates loading concords, compendia, and manual concords to glom drug/chemical cliques into ordered, deduplicated conflation output with metadata."
+ },
+ "src/createcompendia/drugchemical.py::build_pubchem_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a PubChem annotation JSON file into RxCUI-to-PubChem tab-delimited relationship lines and writes concord metadata."
+ },
+ "src/createcompendia/drugchemical.py::build_rxnorm_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses RXNCONSO/RXNREL (or UMLS) files into deduplicated CUI-based relationship triples, filtering ambiguous many-to-many relations."
+ },
+ "src/createcompendia/drugchemical.py::get_aui_to_cui": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a CONSO file to build lookup maps from AUI to CUI and from source/AUI pairs to CUI sets."
+ },
+ "src/createcompendia/drugchemical.py::get_cui": {
+  "model": "claude-sonnet-5",
+  "summary": "Resolves a CUI for a relationship row's subject or object given its indicator type (CUI/AUI/SDUI/SCUI)."
+ },
+ "src/createcompendia/drugchemical.py::load_cliques_containing_rxcui": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a compendium file and maps each RxCUI identifier to its clique's leader CURIE."
+ },
+ "src/createcompendia/drugchemical.py::sort_by_curie_suffix": {
+  "model": "claude-sonnet-5",
+  "summary": "Sort key function ordering CURIEs by numerical suffix, placing suffix-less CURIEs last."
+ },
+ "src/createcompendia/gene.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds gene identity relationships and compendia from NCBI, Ensembl, HGNC, UMLS, OMIM, and model organism sources for the Babel pipeline."
+ },
+ "src/createcompendia/gene.py::build_gene_compendia": {
+  "model": "claude-sonnet-5",
+  "summary": "Merges gene identifier files and concordance relationships into unified gene ID clusters and writes the final compendium file."
+ },
+ "src/createcompendia/gene.py::build_gene_ensembl_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Scans Ensembl BioMart TSVs per species and writes gene ID equivalences (NCBI, ZFIN, SGD, WormBase, FlyBase, MGI, RGD) to a concord file."
+ },
+ "src/createcompendia/gene.py::build_gene_medgen_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses mim2gene_medgen to emit NCBIGene-to-OMIM (and occasionally UMLS) equivalence relationships."
+ },
+ "src/createcompendia/gene.py::build_gene_ncbi_ensembl_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses NCBI's gene2ensembl.gz, filters to known NCBI gene IDs, and writes NCBIGene-Ensembl equivalence pairs."
+ },
+ "src/createcompendia/gene.py::build_gene_ncbigene_xrefs": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses NCBI's gene_info.gz to extract cross-references (WormBase, FlyBase, ZFIN, HGNC, MGI, RGD, dictyBase, SGD) for known genes."
+ },
+ "src/createcompendia/gene.py::build_gene_umls_hgnc_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds UMLS-HGNC gene relationship sets by delegating to the shared UMLS set-building utility."
+ },
+ "src/createcompendia/gene.py::read_ncbi_idfile": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads an NCBI gene ID file into a set for use as a filter elsewhere."
+ },
+ "src/createcompendia/gene.py::write_ensembl_gene_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Collects unique Ensembl gene IDs across all species BioMart files and writes them to an identifiers file."
+ },
+ "src/createcompendia/gene.py::write_hgnc_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Extracts HGNC gene IDs from an HGNC JSON dump and writes them to an identifiers file."
+ },
+ "src/createcompendia/gene.py::write_mods_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Copies the first tab-delimited column from each model organism database's labels file into per-source ID files."
+ },
+ "src/createcompendia/gene.py::write_omim_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Filters an OMIM file to gene-type entries and writes their prefixed IDs to an output file."
+ },
+ "src/createcompendia/gene.py::write_umls_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Filters UMLS MRCONSO/MRSTY records to likely gene concepts, excluding variants, alleles, mutations, and blacklisted CUIs."
+ },
+ "src/createcompendia/gene.py::write_zfin_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Extracts ZFIN gene identifiers from an input file and writes them with the ZFIN prefix."
+ },
+ "src/createcompendia/genefamily.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a gene-family identity compendium by merging identifier files and writing a normalized output file."
+ },
+ "src/createcompendia/genefamily.py::build_compendia": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads identifier files, unions equivalent IDs into gene-family sets, and writes a compendium; worth testing for correct glom/merge behavior."
+ },
+ "src/createcompendia/geneprotein.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a merged gene-protein identifier compendium and conflation file from separate gene and UniProtKB-NCBIGene mapping data."
+ },
+ "src/createcompendia/geneprotein.py::build_compendium": {
+  "model": "claude-sonnet-5",
+  "summary": "Merges gene and protein compendium records into one output file using a gene-protein concord, needing tests for correct 1:many merge and leftover-record edge cases."
+ },
+ "src/createcompendia/geneprotein.py::build_conflation": {
+  "model": "claude-sonnet-5",
+  "summary": "Filters gene-protein concord pairs to valid ids, glue-groups them, and writes sorted conflation sets to a file."
+ },
+ "src/createcompendia/geneprotein.py::build_uniprotkb_ncbigene_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a UniProtKB idmapping file into NCBIGene-UniProtKB relationships, skipping proteins mapped to multiple genes."
+ },
+ "src/createcompendia/geneprotein.py::collect_valid_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a jsonlines compendium file and adds all identifier values into a given set."
+ },
+ "src/createcompendia/geneprotein.py::gpkey": {
+  "model": "claude-sonnet-5",
+  "summary": "Sort key function ordering CURIEs with NCBIGene before UniProtKB, then lexically."
+ },
+ "src/createcompendia/geneprotein.py::merge": {
+  "model": "claude-sonnet-5",
+  "summary": "Combines a gene record with one or more protein records into a single merged node with concatenated identifiers and types."
+ },
+ "src/createcompendia/leftover_umls.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Finds UMLS concepts unclaimed by any compendium, types them via Biolink mappings/overrides, and writes them plus detailed coverage reports."
+ },
+ "src/createcompendia/leftover_umls.py::DuplicateUmlsTracker.__contains__": {
+  "model": "claude-sonnet-5",
+  "summary": "Checks whether a UMLS CURIE has been seen before, doubling as the membership test for already-claimed concepts."
+ },
+ "src/createcompendia/leftover_umls.py::DuplicateUmlsTracker.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Initializes the tracker's first-seen and duplicates dictionaries."
+ },
+ "src/createcompendia/leftover_umls.py::DuplicateUmlsTracker.__len__": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the count of distinct CURIEs seen so far."
+ },
+ "src/createcompendia/leftover_umls.py::DuplicateUmlsTracker.duplicates": {
+  "model": "claude-sonnet-5",
+  "summary": "Yields each duplicated CURIE with its occurrences and whether the duplication is cross-file, within-file, or both."
+ },
+ "src/createcompendia/leftover_umls.py::DuplicateUmlsTracker.record": {
+  "model": "claude-sonnet-5",
+  "summary": "Records a CURIE's occurrence in a clique and promotes it to a tracked duplicate if seen in a distinct clique before."
+ },
+ "src/createcompendia/leftover_umls.py::_format_samples": {
+  "model": "claude-sonnet-5",
+  "summary": "Formats a list of (CURIE, label) pairs into a single display string."
+ },
+ "src/createcompendia/leftover_umls.py::_format_tui_set": {
+  "model": "claude-sonnet-5",
+  "summary": "Formats a sorted TUI list into display strings for codes, labels, and tree numbers used in report CSVs."
+ },
+ "src/createcompendia/leftover_umls.py::apply_generic_demotion": {
+  "model": "claude-sonnet-5",
+  "summary": "Drops overly generic Biolink types from a set when a more specific co-type is present."
+ },
+ "src/createcompendia/leftover_umls.py::summarize_compendium_umls_by_semantic_type": {
+  "model": "claude-sonnet-5",
+  "summary": "Groups a compendium's UMLS members by Biolink type and semantic-type set, producing counts and sample occurrences for reporting."
+ },
+ "src/createcompendia/leftover_umls.py::tui_to_biolink_type": {
+  "model": "claude-sonnet-5",
+  "summary": "Maps a UMLS semantic type (TUI) to a Biolink type using the Biolink Model Toolkit, without applying manual overrides."
+ },
+ "src/createcompendia/leftover_umls.py::writable_output_types": {
+  "model": "claude-sonnet-5",
+  "summary": "Lists every Biolink type the module's override tables can emit, used for preflight validation and testing."
+ },
+ "src/createcompendia/leftover_umls.py::write_leftover_umls": {
+  "model": "claude-sonnet-5",
+  "summary": "Main pipeline function that scans MRCONSO/MRSTY for unclaimed UMLS concepts, types and writes them as a compendium, and emits coverage reports."
+ },
+ "src/createcompendia/leftover_umls.py::write_leftover_umls.resolve_sty_biolink": {
+  "model": "claude-sonnet-5",
+  "summary": "Resolves and memoizes a UMLS TUI's Biolink type mapping during the MRCONSO sweep."
+ },
+ "src/createcompendia/leftover_umls.py::write_leftover_umls.semantic_key": {
+  "model": "claude-sonnet-5",
+  "summary": "Computes the most-specific set of UMLS semantic types (TUIs) for a given CURIE."
+ },
+ "src/createcompendia/macromolecular_complex.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a compendium file of macromolecular complex identifiers by merging identifier files into equivalence sets and writing them out."
+ },
+ "src/createcompendia/macromolecular_complex.py::build_compendia": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads identifier files, glues matching identifiers into sets, and writes a compendium of macromolecular complex clusters."
+ },
+ "src/createcompendia/processactivitypathway.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a compendium of equivalent biological process, pathway, and molecular activity identifiers from GO, Reactome, EC, UMLS, and OBO sources."
+ },
+ "src/createcompendia/processactivitypathway.py::build_compendia": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads identifier and concordance files, merges equivalent IDs (with UMLS/Reactome-specific filtering), types them, and writes compendium files per biotype."
+ },
+ "src/createcompendia/processactivitypathway.py::build_process_obo_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Queries UberGraph for GO xrefs to WikiPathways/Reactome/TCDB under three root GO terms and writes them plus metadata."
+ },
+ "src/createcompendia/processactivitypathway.py::build_process_rhea_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Thin wrapper delegating to rhea.make_concord to build a RHEA concordance file."
+ },
+ "src/createcompendia/processactivitypathway.py::build_process_umls_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Thin wrapper delegating to umls.build_sets to build GO-UMLS relationships from MRCONSO."
+ },
+ "src/createcompendia/processactivitypathway.py::create_typed_sets": {
+  "model": "claude-sonnet-5",
+  "summary": "Assigns each equivalent-ID set a biotype using GO priority, then majority vote or specificity order as fallback."
+ },
+ "src/createcompendia/processactivitypathway.py::write_ec_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Thin wrapper delegating to ec.make_ids to generate EC identifier list from an input file."
+ },
+ "src/createcompendia/processactivitypathway.py::write_go_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes GO identifiers for the pathway, biological process, and molecular activity root terms."
+ },
+ "src/createcompendia/processactivitypathway.py::write_obo_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes OBO identifiers and types in a fixed pathway/process/activity priority order."
+ },
+ "src/createcompendia/processactivitypathway.py::write_react_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Thin wrapper delegating to reactome.write_ids to generate Reactome identifier list from an input file."
+ },
+ "src/createcompendia/processactivitypathway.py::write_umls_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes UMLS identifiers mapped to biological process or molecular activity types via a semantic-type lookup."
+ },
+ "src/createcompendia/protein.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds the protein identity compendium by merging UniProt, PR, NCIt, MeSH, UMLS, and Ensembl identifiers via cross-reference concords."
+ },
+ "src/createcompendia/protein.py::build_ncit_uniprot_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses an NCIt-to-UniProt mapping file into equivalence concord lines and writes provenance metadata; worth testing for line-splitting/skip-blank-line edge cases."
+ },
+ "src/createcompendia/protein.py::build_pr_uniprot_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Queries UberGraph for PR subclasses/xrefs and writes matching xref concords, filtering by ignore list; needs a mocked UberGraph to test filtering logic."
+ },
+ "src/createcompendia/protein.py::build_protein_compendia": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads identifier and concordance files, glues identifiers into equivalence sets, and writes the final protein compendium file."
+ },
+ "src/createcompendia/protein.py::build_protein_uniprotkb_ensemble_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Extracts UniProt-to-Ensembl equivalence pairs from an ID-mapping file, including a versioned/unversioned Ensembl ID split worth testing via regex."
+ },
+ "src/createcompendia/protein.py::build_umls_ncit_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Thin wrapper calling umls.build_sets to link UMLS CUIs to NCIt IDs; low value to test beyond argument passing."
+ },
+ "src/createcompendia/protein.py::build_umls_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Thin wrapper calling umls.build_sets to link UMLS CUIs to MeSH and DrugBank IDs; low value to test beyond argument passing."
+ },
+ "src/createcompendia/protein.py::extract_taxon_ids_from_uniprotkb": {
+  "model": "claude-sonnet-5",
+  "summary": "Filters an ID-mapping file for NCBI_TaxID rows and writes UniProt-to-taxon pairs, skipping malformed blank-field lines; good candidate for edge-case tests."
+ },
+ "src/createcompendia/protein.py::write_ensembl_protein_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Scans Ensembl species directories for BioMart.tsv files and writes deduplicated Ensembl protein IDs; worth testing dedup and missing-column handling."
+ },
+ "src/createcompendia/protein.py::write_mesh_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes a hardcoded map of MeSH protein-related tree numbers to protein IDs, delegating to mesh.write_ids; mostly static config, low logic to test."
+ },
+ "src/createcompendia/protein.py::write_pr_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes a single hardcoded PR protein root ID via obo.write_obo_ids; trivial, minimal test value."
+ },
+ "src/createcompendia/protein.py::write_umls_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes a hardcoded map of UMLS semantic types to protein category, delegating to umls.write_umls_ids; mostly static config, low logic to test."
+ },
+ "src/createcompendia/publications.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads, verifies, and parses PubMed XML dumps, then builds a Publication identifier compendium linking PMIDs to DOIs and PMCIDs."
+ },
+ "src/createcompendia/publications.py::download_pubmed": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads PubMed baseline and updatefiles directories in parallel via FTP and touches a done-file; worth testing for correct concurrency, error propagation, and completion marker."
+ },
+ "src/createcompendia/publications.py::download_pubmed._download_subdir": {
+  "model": "claude-sonnet-5",
+  "summary": "Inner helper that pulls one PubMed subdirectory via wget with specific recursion/timestamping options; trivial wrapper, likely covered by testing download_pubmed."
+ },
+ "src/createcompendia/publications.py::generate_compendium": {
+  "model": "claude-sonnet-5",
+  "summary": "Merges identifier, concordance, and title files into a deduplicated Publication compendium and writes it out; needs tests for glom/merge logic and duplicate-title handling."
+ },
+ "src/createcompendia/publications.py::parse_pubmed_into_tsvs": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses gzipped PubMed XML files into title/status/concord TSV and JSONL outputs; core parsing logic with many fields and edge cases worth testing."
+ },
+ "src/createcompendia/publications.py::verify_pubmed_download_against_md5": {
+  "model": "claude-sonnet-5",
+  "summary": "Checks a downloaded PubMed file's MD5 hash against its .md5 sidecar file, returning pass/fail; self-contained logic well suited to unit tests."
+ },
+ "src/createcompendia/publications.py::verify_pubmed_downloads": {
+  "model": "claude-sonnet-5",
+  "summary": "Iterates PubMed directories, re-downloading any file that fails MD5 verification, then touches a done-file; worth testing retry/truncate logic and missing-directory error."
+ },
+ "src/createcompendia/taxon.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds an organism taxon identifier compendium by merging MeSH, UMLS, and NCBITaxon IDs and relationships."
+ },
+ "src/createcompendia/taxon.py::build_compendia": {
+  "model": "claude-sonnet-5",
+  "summary": "Merges identifier and concordance files into clustered taxon ID sets and writes the final compendium file."
+ },
+ "src/createcompendia/taxon.py::build_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses the MeSH registry to write MeSH-to-NCBITaxon xref pairs and records provenance metadata."
+ },
+ "src/createcompendia/taxon.py::build_taxon_umls_relationships": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds UMLS-to-MeSH/NCBITaxon concordance sets from MRCONSO using a given identifier file."
+ },
+ "src/createcompendia/taxon.py::write_mesh_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes MeSH IDs under the organism tree branches (and SCR_Organism) as organism taxon identifiers."
+ },
+ "src/createcompendia/taxon.py::write_umls_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes UMLS IDs whose semantic types map to organism-related categories as organism taxon identifiers."
+ },
+ "src/datahandlers/chebi.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads ChEBI chemical database files (structures, accessions, sources, statuses) from EBI's FTP server."
+ },
+ "src/datahandlers/chebi.py::pull_chebi": {
+  "model": "claude-sonnet-5",
+  "summary": "Fetches four ChEBI FTP files into local paths; needs a test that FTP paths/filenames stay correct and files land where expected."
+ },
+ "src/datahandlers/chebi.py::x": {
+  "model": "claude-sonnet-5",
+  "summary": "Empty stub function with unused parameters; no logic to test, likely a placeholder for future parsing."
+ },
+ "src/datahandlers/chembl.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads ChEMBL RDF data via FTP and extracts compound labels and SMILES strings into TSV files."
+ },
+ "src/datahandlers/chembl.py::ChemblRDF.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads two Turtle RDF files into an in-memory triple store for querying; worth testing that both files load correctly."
+ },
+ "src/datahandlers/chembl.py::ChemblRDF.pull_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "SPARQL-queries the loaded store for molecule labels and writes CURIE-to-label pairs, filtering out labels identical to the ID."
+ },
+ "src/datahandlers/chembl.py::ChemblRDF.pull_smiles": {
+  "model": "claude-sonnet-5",
+  "summary": "SPARQL-queries the loaded store for molecule SMILES strings and writes CURIE-to-SMILES pairs to a file."
+ },
+ "src/datahandlers/chembl.py::get_latest_chembl_name": {
+  "model": "claude-sonnet-5",
+  "summary": "Connects to the EBI FTP server and finds the filename of the latest ChEMBL molecule Turtle archive."
+ },
+ "src/datahandlers/chembl.py::pull_chembl": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the latest ChEMBL molecule and class-hierarchy RDF files from FTP into a target directory."
+ },
+ "src/datahandlers/chembl.py::pull_chembl_labels_and_smiles": {
+  "model": "claude-sonnet-5",
+  "summary": "Orchestrates loading ChEMBL RDF files and writing out both the labels file and the SMILES file."
+ },
+ "src/datahandlers/clo.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the Cell Line Ontology and extracts labels, synonyms, IDs, and cross-references for cell line concepts."
+ },
+ "src/datahandlers/clo.py::CLOgraph.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads an OWL/RDF-XML file into an in-memory pyoxigraph triple store for SPARQL querying."
+ },
+ "src/datahandlers/clo.py::CLOgraph.get_exacts": {
+  "model": "claude-sonnet-5",
+  "summary": "Queries skos/mondo exactMatch triples for an IRI and writes translated CURIE matches to a file, skipping Orphanet."
+ },
+ "src/datahandlers/clo.py::CLOgraph.get_xrefs": {
+  "model": "claude-sonnet-5",
+  "summary": "Queries oboInOwl hasDbXref triples for an IRI and writes valid CURIE xrefs to a file, skipping invalid or Orphanet ones."
+ },
+ "src/datahandlers/clo.py::CLOgraph.pull_CLO_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Runs SPARQL subclass queries under given root terms and writes matching CLO IDs with their type to a file."
+ },
+ "src/datahandlers/clo.py::CLOgraph.pull_CLO_labels_and_synonyms": {
+  "model": "claude-sonnet-5",
+  "summary": "Runs SPARQL queries for prefLabel/altLabel/label triples and writes CLO ID-to-label and synonym mappings to files."
+ },
+ "src/datahandlers/clo.py::make_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads a CLO file and writes out its labels and synonyms; thin wrapper combining two CLOgraph calls."
+ },
+ "src/datahandlers/clo.py::pull_clo": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the CLO OWL file and records download metadata."
+ },
+ "src/datahandlers/clo.py::write_clo_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads a CLO file and writes out CLO IDs classified under the cell line root term."
+ },
+ "src/datahandlers/complexportal.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads ComplexPortal ComplexTAB TSV files and extracts labels, synonyms, taxa, and descriptions for macromolecular complexes."
+ },
+ "src/datahandlers/complexportal.py::_DirectoryListingParser.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Initializes the HTML parser's href collection list; trivial enough to skip dedicated tests."
+ },
+ "src/datahandlers/complexportal.py::_DirectoryListingParser.handle_starttag": {
+  "model": "claude-sonnet-5",
+  "summary": "Captures href attributes from anchor tags while parsing a directory listing page; worth testing against sample HTML."
+ },
+ "src/datahandlers/complexportal.py::_default_manifest_file": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds the default manifest file path from config; simple enough that a quick test guards against path/config regressions."
+ },
+ "src/datahandlers/complexportal.py::_read_manifest": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads and strips non-empty lines from the manifest file into a list; small but worth a basic test for blank-line handling."
+ },
+ "src/datahandlers/complexportal.py::fetch_complexportal_tsv_filenames": {
+  "model": "claude-sonnet-5",
+  "summary": "Fetches and parses the remote HTTP directory listing to discover available TSV filenames, raising if none are found."
+ },
+ "src/datahandlers/complexportal.py::make_labels_synonyms_and_taxa": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses manifest-listed TSV files to write deduplicated labels, synonyms, taxa, descriptions, and optional IDs, with validation of column counts and taxon format."
+ },
+ "src/datahandlers/complexportal.py::pull_complexportal": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads all discovered ComplexPortal TSV files and writes a manifest sentinel file marking completion."
+ },
+ "src/datahandlers/datacollect.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads and reformats HGNC, PubChem, and UniProt data dumps into label/synonym files for identifier harmonization."
+ },
+ "src/datahandlers/datacollect.py::pull_hgnc": {
+  "model": "claude-sonnet-5",
+  "summary": "Fetches HGNC gene JSON via FTP and writes gene labels plus name/alias synonyms to output files."
+ },
+ "src/datahandlers/datacollect.py::pull_prot": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a UniProt FASTA file (downloading it first if refresh is set) and parses out protein IDs and labels."
+ },
+ "src/datahandlers/datacollect.py::pull_prots": {
+  "model": "claude-sonnet-5",
+  "summary": "Runs pull_prot for both SwissProt and TrEMBL datasets and writes combined UniProtKB labels to a file."
+ },
+ "src/datahandlers/datacollect.py::pull_pubchem": {
+  "model": "claude-sonnet-5",
+  "summary": "Convenience wrapper that runs both PubChem label and synonym pulls in sequence."
+ },
+ "src/datahandlers/datacollect.py::pull_pubchem_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the PubChem CID-Title file via FTP and writes compound ID-to-label mappings to a local file."
+ },
+ "src/datahandlers/datacollect.py::pull_pubchem_synonyms": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads PubChem CID-Synonym data via FTP and writes filtered synonym mappings, excluding CHEBI/SCHEMBL entries."
+ },
+ "src/datahandlers/doid.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the DOID disease ontology and extracts labels, synonyms, and cross-reference mappings for other datasets."
+ },
+ "src/datahandlers/doid.py::build_xrefs": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses DOID's JSON graph and writes each term's hasDbXref entries as normalized xref rows, optionally renaming or excluding prefixes."
+ },
+ "src/datahandlers/doid.py::pull_doid": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the doid.json ontology file from the HumanDiseaseOntology GitHub repo into the DOID data subpath."
+ },
+ "src/datahandlers/doid.py::pull_doid_labels_and_synonyms": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses DOID's JSON graph and writes each non-deprecated term's label and synonyms to separate output files."
+ },
+ "src/datahandlers/drugbank.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads DrugBank's vocabulary export and extracts labels, synonyms, and food/extract biolink type overrides for chemical entities."
+ },
+ "src/datahandlers/drugbank.py::classify_food_or_extract": {
+  "model": "claude-sonnet-5",
+  "summary": "Classifies a DrugBank vocabulary row as Food, ComplexMolecularMixture, or unchanged based on UNII/NCIt/botanical signals; has intricate branching logic worth unit testing."
+ },
+ "src/datahandlers/drugbank.py::download_drugbank_vocabulary": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads and unzips a DrugBank vocabulary release from a URL; mostly I/O against an external service, low unit-test value."
+ },
+ "src/datahandlers/drugbank.py::extract_drugbank_labels_and_synonyms": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses the DrugBank vocabulary CSV to write label and synonym TSV files, with column-format assumptions worth verifying."
+ },
+ "src/datahandlers/drugbank.py::write_drugbank_food_extract_types": {
+  "model": "claude-sonnet-5",
+  "summary": "Orchestrates reading UNII/NCIt reference files and the DrugBank CSV to write a retype file using classify_food_or_extract; integration logic worth testing."
+ },
+ "src/datahandlers/drugcentral.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Connects to DrugCentral's public Postgres database and exports identifier cross-references, drug names, and SMILES structures to files."
+ },
+ "src/datahandlers/drugcentral.py::pull_drugcentral": {
+  "model": "claude-sonnet-5",
+  "summary": "Queries DrugCentral's public DB for identifiers and structures, writing xref, label, and structure files, so tests should verify parsing/output formatting against mocked query results."
+ },
+ "src/datahandlers/ec.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the EC enzyme RDF file and extracts enzyme IDs, labels, and synonyms via SPARQL queries into TSV files."
+ },
+ "src/datahandlers/ec.py::ECgraph.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads an enzyme.rdf file into a pyoxigraph triple store, worth testing to confirm the base_iri workaround parses the file correctly."
+ },
+ "src/datahandlers/ec.py::ECgraph.pull_EC_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Queries the graph for all Enzyme-typed entities and writes their EC-prefixed IDs with the molecular activity category to a file."
+ },
+ "src/datahandlers/ec.py::ECgraph.pull_EC_labels_and_synonyms": {
+  "model": "claude-sonnet-5",
+  "summary": "Queries pref/alt labels and rdfs:label triples, writing synonyms to one file and primary labels to another."
+ },
+ "src/datahandlers/ec.py::make_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Thin wrapper that builds an ECgraph and calls pull_EC_ids; low test priority beyond an integration check."
+ },
+ "src/datahandlers/ec.py::make_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Thin wrapper that builds an ECgraph and calls pull_EC_labels_and_synonyms; low test priority beyond an integration check."
+ },
+ "src/datahandlers/ec.py::pull_ec": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the raw enzyme.rdf source file from the EXPASY FTP server into a local EC subpath."
+ },
+ "src/datahandlers/efo.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads EFO ontology and extracts labels, synonyms, IDs, and cross-reference concords for the Translator pipeline."
+ },
+ "src/datahandlers/efo.py::EFOgraph.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads an EFO OWL file into a pyoxigraph RDF store for later SPARQL querying; worth testing that a real/sample file loads without error."
+ },
+ "src/datahandlers/efo.py::EFOgraph._is_excluded_target": {
+  "model": "claude-sonnet-5",
+  "summary": "Decides whether a matched ID should be dropped from output because it's Orphanet or in an excluded-prefix list; core filtering logic worth unit testing."
+ },
+ "src/datahandlers/efo.py::EFOgraph._upper_prefixes": {
+  "model": "claude-sonnet-5",
+  "summary": "Upper-cases a set of prefixes once for case-insensitive comparison; simple but easy to verify with a quick test."
+ },
+ "src/datahandlers/efo.py::EFOgraph.get_exacts": {
+  "model": "claude-sonnet-5",
+  "summary": "Queries skos/mondo exactMatch triples for a given IRI, filters excluded targets, and writes surviving matches to a concord file."
+ },
+ "src/datahandlers/efo.py::EFOgraph.get_xrefs": {
+  "model": "claude-sonnet-5",
+  "summary": "Queries oboInOwl hasDbXref triples for a given IRI, filters excluded/invalid targets, and writes valid CURIE xrefs to a concord file."
+ },
+ "src/datahandlers/efo.py::EFOgraph.pull_EFO_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Runs SPARQL subclass-of queries from given root terms to collect EFO IDs and writes them with a type label to a file."
+ },
+ "src/datahandlers/efo.py::EFOgraph.pull_EFO_labels_and_synonyms": {
+  "model": "claude-sonnet-5",
+  "summary": "Extracts preferred/alt labels and rdfs:label synonyms for EFO terms via SPARQL and writes them to separate label/synonym files."
+ },
+ "src/datahandlers/efo.py::make_concords": {
+  "model": "claude-sonnet-5",
+  "summary": "Orchestrates building the full EFO cross-reference concord file from an ID list, preferring exactMatches over xrefs, with optional provenance metadata."
+ },
+ "src/datahandlers/efo.py::make_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Thin wrapper that loads the OWL file and calls pull_EFO_ids to write the ID file; mostly glue, low test priority beyond integration."
+ },
+ "src/datahandlers/efo.py::make_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Thin wrapper that loads the OWL file and calls pull_EFO_labels_and_synonyms; mostly glue, low test priority beyond integration."
+ },
+ "src/datahandlers/efo.py::pull_efo": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the EFO OWL file from EBI into the local data directory; thin wrapper around a shared download utility."
+ },
+ "src/datahandlers/ensembl.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads Ensembl gene identifiers and cross-references from BioMart per dataset, batching attribute queries and writing a JSON completion report."
+ },
+ "src/datahandlers/ensembl.py::pull_ensembl": {
+  "model": "claude-sonnet-5",
+  "summary": "Fetches gene data for each Ensembl BioMart dataset (single or batched queries with retries), writes TSV output and a JSON status report, raising if any dataset fails."
+ },
+ "src/datahandlers/gtopdb.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads Guide to Pharmacology ligand data and extracts HTML-stripped labels and synonyms into TSV files."
+ },
+ "src/datahandlers/gtopdb.py::make_labels_and_synonyms": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses the downloaded GtoPDB TSV, writing per-ligand label and synonym files with HTML tags stripped; core logic worth testing for column parsing and edge cases."
+ },
+ "src/datahandlers/gtopdb.py::pull_gtopdb_ligands": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the ligands.tsv file from the GtoPDB website; thin network wrapper, low test value beyond mocking the URL call."
+ },
+ "src/datahandlers/gtopdb.py::strip_html_tags": {
+  "model": "claude-sonnet-5",
+  "summary": "Strips HTML tags/entities from a label or synonym string using BeautifulSoup; small pure function, easy and worthwhile to unit test."
+ },
+ "src/datahandlers/hgnc.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads HGNC gene data and extracts gene labels and synonyms into tab-separated files."
+ },
+ "src/datahandlers/hgnc.py::pull_hgnc": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the HGNC complete gene set JSON file from a fixed Google Cloud Storage URL into the HGNC subpath."
+ },
+ "src/datahandlers/hgnc.py::pull_hgnc_labels_and_synonyms": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses an HGNC JSON dump and writes gene ID/symbol labels and exact/related name-synonym mappings to two output files."
+ },
+ "src/datahandlers/hgncfamily.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads HGNC gene family data and extracts family labels and descriptions into TSV files with metadata."
+ },
+ "src/datahandlers/hgncfamily.py::pull_hgncfamily": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the HGNC gene family CSV file from a fixed URL; worth a test verifying the correct URL/path args are passed."
+ },
+ "src/datahandlers/hgncfamily.py::pull_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a gene family CSV into label and description TSV files (skipping NULL/empty descriptions) and writes transform metadata; needs tests for CSV parsing and edge cases."
+ },
+ "src/datahandlers/hmdb.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads HMDB metabolite XML data and extracts labels, synonyms, and SMILES into TSV files."
+ },
+ "src/datahandlers/hmdb.py::handle_metabolite": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes one metabolite's HMDB id, label, synonyms, and SMILES string to the given output files; core per-record logic worth testing for edge cases (missing synonyms, single-string vs list synonyms, missing SMILES)."
+ },
+ "src/datahandlers/hmdb.py::make_labels_and_synonyms_and_smiles": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses an HMDB XML file and writes label/synonym/SMILES output files by iterating metabolites; integration point worth testing for correct file parsing and output wiring."
+ },
+ "src/datahandlers/hmdb.py::pull_hmdb": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads and unzips the current HMDB metabolites archive; thin I/O wrapper with little logic to test beyond mocking network/zip calls."
+ },
+ "src/datahandlers/kegg.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads KEGG compound labels and peptide sequences (BRITE hierarchy) and writes normalized KEGG.COMPOUND identifier-to-sequence mappings."
+ },
+ "src/datahandlers/kegg.py::get_sequence": {
+  "model": "claude-sonnet-5",
+  "summary": "Fetches a KEGG compound entry and parses its SEQUENCE field, converting 3-letter or 1-letter amino acid codes into a single-letter sequence string."
+ },
+ "src/datahandlers/kegg.py::handle_kegg_list": {
+  "model": "claude-sonnet-5",
+  "summary": "Recursively walks a nested KEGG BRITE JSON tree, collecting (id, name) pairs from leaf nodes into a flat list."
+ },
+ "src/datahandlers/kegg.py::pull_br_file": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads a KEGG BRITE hierarchy file by code and returns its flattened list of (identifier, name) entries."
+ },
+ "src/datahandlers/kegg.py::pull_kegg_compound_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Batch-fetches all ~22,530 KEGG compound entries via the REST API and writes their ID-to-name labels to a TSV file."
+ },
+ "src/datahandlers/kegg.py::pull_kegg_sequences": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the KEGG peptide BRITE hierarchy, then fetches and groups compound IDs by their parsed amino acid sequence."
+ },
+ "src/datahandlers/mesh.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads MeSH RDF data and provides query methods to extract terms, tree numbers, labels, and SCR mappings for building term catalogs."
+ },
+ "src/datahandlers/mesh.py::Mesh.__del__": {
+  "model": "claude-sonnet-5",
+  "summary": "Decrements the active-instance counter when a Mesh object is garbage collected, so RAM-usage tracking stays accurate."
+ },
+ "src/datahandlers/mesh.py::Mesh.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads the large mesh.nt file into an in-memory pyoxigraph store and warns if another instance is already loaded."
+ },
+ "src/datahandlers/mesh.py::Mesh.get_registry": {
+  "model": "claude-sonnet-5",
+  "summary": "Queries preferred-concept/registry-number pairs, skipping the placeholder '0' registry value, worth testing for that filter edge case."
+ },
+ "src/datahandlers/mesh.py::Mesh.get_scr_mappings": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns detailed mapping info (predicate, descriptor, label, tree numbers) for a given SCR term, has nontrivial dedup/aggregation logic worth testing."
+ },
+ "src/datahandlers/mesh.py::Mesh.get_scr_terms_mapped_to_trees": {
+  "model": "claude-sonnet-5",
+  "summary": "Finds SCR terms mapped to descriptors under given tree numbers, returning empty set for empty input, a testable edge case."
+ },
+ "src/datahandlers/mesh.py::Mesh.get_terms_in_tree": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns all MeSH term CURIEs under a given tree number via SPARQL traversal of parent tree numbers."
+ },
+ "src/datahandlers/mesh.py::Mesh.get_terms_with_type": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns all MeSH term CURIEs matching a given RDF type."
+ },
+ "src/datahandlers/mesh.py::Mesh.get_tree_numbers": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns sorted tree-number strings for a MeSH descriptor, accepting either raw or prefixed IDs, worth testing ID normalization."
+ },
+ "src/datahandlers/mesh.py::Mesh.print_tree_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes tree number/label pairs for all terms with tree numbers to a local output file."
+ },
+ "src/datahandlers/mesh.py::Mesh.pull_mesh_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes all term/label pairs from the loaded store to a labels file for later use."
+ },
+ "src/datahandlers/mesh.py::get_mesh_id_from_iri": {
+  "model": "claude-sonnet-5",
+  "summary": "Extracts a bare MeSH ID from a MeSH concept IRI string, raising ValueError on malformed input, a clear unit-testable boundary."
+ },
+ "src/datahandlers/mesh.py::pull_mesh": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads and decompresses the MeSH RDF file from the NLM FTP server."
+ },
+ "src/datahandlers/mesh.py::pull_mesh_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Module-level helper that loads Mesh and dumps its labels to disk."
+ },
+ "src/datahandlers/mesh.py::pull_mesh_registry": {
+  "model": "claude-sonnet-5",
+  "summary": "Module-level helper that loads Mesh and returns its registry mapping."
+ },
+ "src/datahandlers/mesh.py::write_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes categorized MeSH IDs to an output file, resolving type conflicts and SCR include/exclude tree filters, has complex branching logic worth testing."
+ },
+ "src/datahandlers/mods.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads Alliance Genome gene-description JSON files per model organism and writes tab-separated gene ID/label files."
+ },
+ "src/datahandlers/mods.py::pull_mods": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads each model organism's gene-description JSON via HTTP and renames the file to match its prefix directory."
+ },
+ "src/datahandlers/mods.py::write_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses each organism's gene-description JSON and writes a labels file mapping prefixed gene IDs to gene names."
+ },
+ "src/datahandlers/ncbigene.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads NCBIGene gene_info.gz and extracts gene labels, synonyms, taxa, and descriptions into separate output files."
+ },
+ "src/datahandlers/ncbigene.py::field_has_open_marker": {
+  "model": "claude-sonnet-5",
+  "summary": "Cheaply checks whether a raw pipe-delimited field contains an unmatched '' quote marker indicating a shredded value."
+ },
+ "src/datahandlers/ncbigene.py::get_ncbigene_field": {
+  "model": "claude-sonnet-5",
+  "summary": "Looks up a named column's value in a gene_info.gz row, converting NCBI's '-' placeholder to an empty string."
+ },
+ "src/datahandlers/ncbigene.py::is_open_marker": {
+  "model": "claude-sonnet-5",
+  "summary": "Determines from a fragment's leading/trailing quote flags whether it is an unmatched '' open marker."
+ },
+ "src/datahandlers/ncbigene.py::pull_ncbigene": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the given filenames from NCBI's gene DATA directory without decompressing them."
+ },
+ "src/datahandlers/ncbigene.py::pull_ncbigene_labels_synonyms_and_taxa": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses gene_info.gz and writes gene label, synonym, taxon, and description files, skipping unwanted gene types."
+ },
+ "src/datahandlers/ncbigene.py::split_ncbigene_synonym_field": {
+  "model": "claude-sonnet-5",
+  "summary": "Splits a pipe-delimited synonym field into clean synonym strings, removing artifacts from NCBI's quote-shredding bugs."
+ },
+ "src/datahandlers/ncbitaxon.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads NCBI Taxonomy dump data and parses it into label, synonym, and property files keyed by NCBITaxon ID."
+ },
+ "src/datahandlers/ncbitaxon.py::make_labels_and_synonyms": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses names.dmp from a taxdump archive to produce one best label plus all synonyms per taxon, with branching logic worth testing for correctness."
+ },
+ "src/datahandlers/ncbitaxon.py::pull_ncbitaxon": {
+  "model": "claude-sonnet-5",
+  "summary": "Thin wrapper that FTP-downloads and decompresses the NCBI taxdump archive; low-value to test beyond mocking the FTP call."
+ },
+ "src/datahandlers/ncit.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads NCIt mapping data and writes/reads sets of NCIt CURIEs descending from given root classes via UberGraph."
+ },
+ "src/datahandlers/ncit.py::pull_ncit": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the NCIt-SwissProt mapping file from NCI's EVS FTP server into the NCIT data subpath."
+ },
+ "src/datahandlers/ncit.py::read_ncit_code_set": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a file of one NCIt CURIE per line and returns them as a set, stripping blanks."
+ },
+ "src/datahandlers/ncit.py::write_ncit_descendant_codes": {
+  "model": "claude-sonnet-5",
+  "summary": "Queries UberGraph for all NCIt descendants of given root classes and writes the sorted CURIEs to a file, one per line."
+ },
+ "src/datahandlers/obo.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads label, description, synonym, ID-hierarchy, and information-content data for UberGraph ontology terms into files for Babel's build pipeline."
+ },
+ "src/datahandlers/obo.py::pull_uber_descriptions": {
+  "model": "claude-sonnet-5",
+  "summary": "Fetches all UberGraph entity descriptions and writes them as JSON Lines, filtered by IRI prefix, keyed by CURIE."
+ },
+ "src/datahandlers/obo.py::pull_uber_icRDF": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads normalized information-content values for all UberGraph entities into a TSV file."
+ },
+ "src/datahandlers/obo.py::pull_uber_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Fetches all UberGraph labels, groups them by IRI prefix, writes a combined file plus per-prefix files, raising if an expected prefix is missing."
+ },
+ "src/datahandlers/obo.py::pull_uber_synonyms": {
+  "model": "claude-sonnet-5",
+  "summary": "Fetches all UberGraph synonyms, groups them by CURIE prefix, writes a combined JSONL file plus per-prefix TSV files, raising if an expected prefix is missing."
+ },
+ "src/datahandlers/obo.py::write_obo_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Collects subclass IRIs under given root terms (excluding specified subtrees), assigns each the highest-priority type, and writes an ID-to-type TSV."
+ },
+ "src/datahandlers/omim.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the OMIM mim2gene.txt mapping file and extracts gene labels from it into label/synonym files."
+ },
+ "src/datahandlers/omim.py::pull_omim": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads OMIM's mim2gene.txt file into a local subpath; needs a test to verify correct URL, filename, and no decompression."
+ },
+ "src/datahandlers/omim.py::pull_omim_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses mim2gene.txt lines for gene entries and writes OMIM-prefixed ID/label pairs, plus a blank synonyms file; needs tests for line filtering, column checks, and output formatting."
+ },
+ "src/datahandlers/orphanet.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads Orphanet's disease nomenclature XML and extracts disease labels and synonyms to tab-separated files."
+ },
+ "src/datahandlers/orphanet.py::pull_orphanet": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the Orphanet nomenclature zip file from orphadata.org into a local subpath; needs a test verifying correct URL/path args passed to pull_via_urllib."
+ },
+ "src/datahandlers/orphanet.py::pull_orphanet_labels_and_synonyms": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses the zipped XML to write CURIE-labeled disease names and synonym mappings; core logic worth testing for correct XML parsing and file output format."
+ },
+ "src/datahandlers/pantherfamily.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the human PANTHER protein family classification file and extracts family/subfamily ID-to-label mappings."
+ },
+ "src/datahandlers/pantherfamily.py::pull_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses the PANTHER classification file into a label file of main/subfamily IDs and names, then writes provenance metadata; needs tests for column parsing, dedup, and prefixing logic."
+ },
+ "src/datahandlers/pantherfamily.py::pull_pantherfamily": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the PANTHER human classification file via FTP with an HTTP fallback; needs tests for the fallback path and failure handling when both methods fail."
+ },
+ "src/datahandlers/pantherpathways.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads PANTHER pathway data and converts pathway IDs/names into a tab-separated label file."
+ },
+ "src/datahandlers/pantherpathways.py::make_pathway_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a PANTHER pathway file into deduplicated CURIE-to-name label lines written to an output file."
+ },
+ "src/datahandlers/pantherpathways.py::pull_panther_pathways": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the PANTHER pathway association file from pantherdb.org into the PANTHER.PATHWAY subpath."
+ },
+ "src/datahandlers/pubchem.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads PubChem compound data files and RxNorm annotations, and reformats identifier/label files into standard label-synonym TSV output."
+ },
+ "src/datahandlers/pubchem.py::make_labels_or_synonyms": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a gzipped PubChem TSV, prefixes CIDs, and writes plain-text label/synonym pairs; worth testing for correct parsing and encoding handling."
+ },
+ "src/datahandlers/pubchem.py::pull": {
+  "model": "claude-sonnet-5",
+  "summary": "Thin wrapper looping over filenames to fetch each via wget into a subpath; low logic, minimal test value beyond argument passing."
+ },
+ "src/datahandlers/pubchem.py::pull_pubchem": {
+  "model": "claude-sonnet-5",
+  "summary": "Hardcodes the list of label/synonym files to download; trivial, mainly worth a smoke test that the right filenames are passed."
+ },
+ "src/datahandlers/pubchem.py::pull_pubchem_structures": {
+  "model": "claude-sonnet-5",
+  "summary": "Hardcodes the list of structure files (InChI-Key, SMILES) to download; trivial, similar low test priority as pull_pubchem."
+ },
+ "src/datahandlers/pubchem.py::pull_rxnorm_annotations": {
+  "model": "claude-sonnet-5",
+  "summary": "Paginates through PubChem's RxNorm annotation API and merges all pages into one JSON file; worth testing pagination/merge logic."
+ },
+ "src/datahandlers/reactome.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads Reactome pathway/reaction event hierarchies and generates Babel ID and label mapping files for them."
+ },
+ "src/datahandlers/reactome.py::make_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a JSON event file and writes a label file mapping Reactome CURIEs to display names; needs a test for correct label formatting and recursion into children."
+ },
+ "src/datahandlers/reactome.py::parse_element_for_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Recursively writes each event's CURIE and biolink type to a file based on a type lookup; needs a test for the type-mapping and unhandled-type error case."
+ },
+ "src/datahandlers/reactome.py::parse_element_for_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Recursively writes each event's CURIE, name, and species to a label file; needs a test for correct output format and recursion into children."
+ },
+ "src/datahandlers/reactome.py::pull_reactome": {
+  "model": "claude-sonnet-5",
+  "summary": "Fetches species list and per-species event hierarchies from the Reactome API and dumps them to a JSON file; needs a test/mocking for API interaction and output structure."
+ },
+ "src/datahandlers/reactome.py::write_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a JSON event file and writes an ID/type file for all elements via parse_element_for_ids; needs a test for correct file I/O and delegation."
+ },
+ "src/datahandlers/rhea.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads Rhea RDF data and extracts reaction labels and EC-number equivalence mappings for the Babel identifier catalog."
+ },
+ "src/datahandlers/rhea.py::Rhea.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads the local Rhea RDF file into an in-memory RDF store for querying; verify it handles missing/malformed files."
+ },
+ "src/datahandlers/rhea.py::Rhea.pull_rhea_ec_concs": {
+  "model": "claude-sonnet-5",
+  "summary": "SPARQL-queries EC accession mappings from the RDF store, writes them as concord lines, and records source metadata; check ID parsing and output format."
+ },
+ "src/datahandlers/rhea.py::Rhea.pull_rhea_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "SPARQL-queries Rhea reaction labels and writes accession-to-label pairs to a file; check ID parsing and output format."
+ },
+ "src/datahandlers/rhea.py::make_concord": {
+  "model": "claude-sonnet-5",
+  "summary": "Instantiates Rhea and writes the EC concordance file plus metadata; thin wrapper worth testing for correct wiring."
+ },
+ "src/datahandlers/rhea.py::make_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Instantiates Rhea and writes the labels file; thin wrapper worth testing for correct wiring."
+ },
+ "src/datahandlers/rhea.py::pull_rhea": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads and decompresses the Rhea RDF database file from its source URL into the local RHEA subpath."
+ },
+ "src/datahandlers/smpdb.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads and extracts the SMPDB pathway CSV archive, then parses it into a tab-separated identifier-to-label file."
+ },
+ "src/datahandlers/smpdb.py::make_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a malformed SMPDB CSV (quoted/comma-laden fields) into ID-label pairs; worth testing given the fragile ad-hoc line splitting."
+ },
+ "src/datahandlers/smpdb.py::pull_smpdb": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads and unzips the SMPDB pathways archive from smpdb.ca; low test priority as it's mostly I/O with no logic."
+ },
+ "src/datahandlers/umls.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads UMLS/RxNorm data and extracts labels, synonyms, categories, and concordances into Babel's flat-file catalog format."
+ },
+ "src/datahandlers/umls.py::build_sets": {
+  "model": "claude-sonnet-5",
+  "summary": "Scans MRCONSO.RRF to build equivalence pairs (concords) between UMLS CUIs and other prefixes like MESH/DRUGBANK, applying source-specific filters and blocklists."
+ },
+ "src/datahandlers/umls.py::check_mrconso_line": {
+  "model": "claude-sonnet-5",
+  "summary": "Filters a MRCONSO.RRF line to English-only, non-obsolete rows; a small pure predicate that's easy and worthwhile to unit test."
+ },
+ "src/datahandlers/umls.py::download_rxnorm": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads and unzips a specific RxNorm release using the UMLS API key, then copies needed RRF files into the download directory."
+ },
+ "src/datahandlers/umls.py::download_umls": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads and unzips a specific UMLS Metathesaurus release using the UMLS API key, copies needed RRF files, and writes download metadata."
+ },
+ "src/datahandlers/umls.py::pull_umls": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses MRCONSO.RRF to produce label and synonym files for both UMLS and SNOMEDCT, picking preferred labels via a priority table."
+ },
+ "src/datahandlers/umls.py::read_umls_priority": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a local precedence file into a priority lookup dict used to pick the best label among multiple UMLS terms for a concept."
+ },
+ "src/datahandlers/umls.py::write_rxnorm_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses RXNCONSO.RRF to assign each RXCUI a Biolink category based on its term-type set, with nontrivial branching logic worth testing."
+ },
+ "src/datahandlers/umls.py::write_umls_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes UMLS CUIs with Biolink categories derived from MRSTY.RRF, applying ID and semantic-type-tree blocklists with tricky filtering logic."
+ },
+ "src/datahandlers/unichem.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads UniChem reference and structure files and filters the reference file to a set of supported data sources."
+ },
+ "src/datahandlers/unichem.py::download_unichem_reference": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the UniChem reference.tsv.gz file via wget with gzip verification and retries; worth testing for correct URL/args passed to pull_via_wget."
+ },
+ "src/datahandlers/unichem.py::download_unichem_structure": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads the large UniChem structure.tsv.gz file via wget with gzip verification and retries; worth testing for correct URL/args passed to pull_via_wget."
+ },
+ "src/datahandlers/unichem.py::filter_unichem": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses and filters the UniChem reference file to rows from known sources with current assignment, validating header/column format and raising on malformed input; needs tests for header mismatch, truncated file, malformed rows, and correct filtering logic."
+ },
+ "src/datahandlers/unii.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads FDA UNII substance records and produces label/synonym files plus flags identifying plant, organism, and NCIt-linked entries."
+ },
+ "src/datahandlers/unii.py::make_labels_and_synonyms": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a UNII names TSV into deduplicated label and synonym files keyed by UNII CURIE."
+ },
+ "src/datahandlers/unii.py::pull_unii": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads and unzips the UNII names and records archives from the FDA, renaming extracted files to fixed names."
+ },
+ "src/datahandlers/unii.py::read_unii_flags": {
+  "model": "claude-sonnet-5",
+  "summary": "Scans UNII records once to build NCIt code mappings and sets of plant/organism-flagged UNIIs used by chemical exclusion and DrugBank retyping."
+ },
+ "src/datahandlers/unii.py::read_unii_records": {
+  "model": "claude-sonnet-5",
+  "summary": "Generator yielding each row of the UNII records TSV as a dict, using windows-1252 encoding and no quote handling."
+ },
+ "src/datahandlers/uniprotkb.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads/parses UniProt label files and generates UMLS-to-NCBIGene/UniProtKB concord files for gene and protein cliques."
+ },
+ "src/datahandlers/uniprotkb.py::download_umls_gene_protein_mappings": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads a UMLS/UniProtKB mapping file and writes gene and protein concord files from its rows; needs a test for the row-format validation and file-writing logic."
+ },
+ "src/datahandlers/uniprotkb.py::pull_uniprot_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Combines Swiss-Prot and TrEMBL labels into one tab-delimited output file; worth testing that both label sets are merged and written correctly."
+ },
+ "src/datahandlers/uniprotkb.py::readlabels": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a UniProtKB FASTA file's header lines into an ID-to-label dictionary; needs a test for correct FASTA header parsing edge cases."
+ },
+ "src/eutil.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Looks up MeSH terms against NCBI's E-utilities API to find equivalent NCBI Taxonomy IDs."
+ },
+ "src/eutil.py::chunked": {
+  "model": "claude-sonnet-5",
+  "summary": "Splits an iterable into fixed-size tuples; simple generator worth a quick test for edge cases like empty input or partial final chunk."
+ },
+ "src/eutil.py::get_api_key": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads the EUtils API key from an environment variable; trivial wrapper, low test priority."
+ },
+ "src/eutil.py::lookup": {
+  "model": "claude-sonnet-5",
+  "summary": "Batches MeSH IDs, queries NCBI elink for taxonomy links, and returns a dict mapping unambiguous MESH IDs to NCBITaxon IDs; complex parsing/network logic worth testing."
+ },
+ "src/exporters/duckdb_exporters.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Exports Babel's compendia, conflation, synonym, and intermediate data files into Parquet via DuckDB, with memory diagnostics."
+ },
+ "src/exporters/duckdb_exporters.py::_insert_metadata": {
+  "model": "claude-sonnet-5",
+  "summary": "Inserts one metadata sidecar file's content and subject path into the Metadata table; test path-derivation for both sidecar naming conventions."
+ },
+ "src/exporters/duckdb_exporters.py::_iter_loadable_files": {
+  "model": "claude-sonnet-5",
+  "summary": "Generator that walks a directory yielding data/metadata files while skipping directories and empty files; test filtering logic and generator correctness."
+ },
+ "src/exporters/duckdb_exporters.py::_metadata_subject_filename": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a filename to determine if it's a metadata sidecar and returns its subject; pure string logic, easy and valuable to unit test."
+ },
+ "src/exporters/duckdb_exporters.py::_prepare_duckdb_output": {
+  "model": "claude-sonnet-5",
+  "summary": "Guards against overwriting an existing DuckDB file and creates the parent directory; small but important safety check worth testing."
+ },
+ "src/exporters/duckdb_exporters.py::export_compendia_to_parquet": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads a compendium JSONL file into DuckDB (splitting into chunks if large) and writes Node, Clique, and Edge Parquet tables."
+ },
+ "src/exporters/duckdb_exporters.py::export_conflation_to_parquet": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads a conflation NDJSON file into DuckDB and writes a Conflation Parquet table linking leaders to member CURIEs."
+ },
+ "src/exporters/duckdb_exporters.py::export_intermediates_to_parquet": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads concord, identifier, and metadata files from a directory tree into DuckDB and writes them out as three Parquet files."
+ },
+ "src/exporters/duckdb_exporters.py::export_synonyms_to_parquet": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads a gzipped synonyms JSONL file into DuckDB and writes a flattened synonym Parquet table, handling the empty-input case."
+ },
+ "src/exporters/duckdb_exporters.py::log_duckdb_settings_on_error": {
+  "model": "claude-sonnet-5",
+  "summary": "Context manager that logs DuckDB memory/spill settings and a memory snapshot when a wrapped query raises, then re-raises."
+ },
+ "src/exporters/duckdb_exporters.py::setup_duckdb": {
+  "model": "claude-sonnet-5",
+  "summary": "Connects to DuckDB applying merged config, temp-directory/spill settings, and logs effective settings and memory headroom."
+ },
+ "src/exporters/kgx.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Converts a compendium JSONL file into gzipped KGX-format node and edge files, batching writes for memory efficiency."
+ },
+ "src/exporters/kgx.py::convert_compendium_to_kgx": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a compendium file, builds nodes per identifier and same-as edges between all identifier pairs per record, writing gzipped KGX nodes/edges files in batches."
+ },
+ "src/exporters/sapbert.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Converts a gzipped synonym compendium into pipe-delimited SAPBERT training pairs, with optional filtered 'smaller' output for short labels."
+ },
+ "src/exporters/sapbert.py::convert_synonyms_to_sapbert": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads synonym JSON entries, builds up to 50 randomized name-pair training rows per CURIE, and writes gzipped SAPBERT-format output files."
+ },
+ "src/filter_compendia.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Filters a JSONL compendium file, dropping records that have only one equivalent identifier."
+ },
+ "src/filter_compendia.py::filter_compendium": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a compendium JSONL file and writes out only entries with more than one equivalent identifier."
+ },
+ "src/make_cliques.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Merges a drug/chemical conflation file with compendium files to produce a labeled clique file."
+ },
+ "src/make_cliques.py::get_compendia_names": {
+  "model": "claude-sonnet-5",
+  "summary": "Scans compendium files and maps clique-leader identifiers to their first available label; worth testing for label-selection edge cases."
+ },
+ "src/make_cliques.py::get_conflation_ids": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a conflation file into a flat set of identifiers; needs a test verifying correct set union across lines."
+ },
+ "src/make_cliques.py::label_cliques": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a conflation file and writes labeled cliques to labeled.txt, substituting '?' for missing labels; testable for correct JSON output and fallback handling."
+ },
+ "src/make_cliques.py::main": {
+  "model": "claude-sonnet-5",
+  "summary": "Hardcoded orchestration script wiring the three functions together with fixed file paths; low test value beyond an integration check."
+ },
+ "src/memory.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Best-effort Linux/cgroup memory and address-space diagnostics used to log RSS, cgroup usage, and DuckDB memory to help diagnose OOM crashes."
+ },
+ "src/memory.py::_bytes_to_gib": {
+  "model": "claude-sonnet-5",
+  "summary": "Formats a byte count as a human-readable GiB string, returning 'unknown' for None; trivial but worth a quick test for None/zero handling."
+ },
+ "src/memory.py::_cgroup_memory_dirs": {
+  "model": "claude-sonnet-5",
+  "summary": "Resolves the process's job-specific memory-cgroup directories from /proc/self/cgroup; core to correct SLURM job cgroup detection, worth testing."
+ },
+ "src/memory.py::_count_memory_mappings": {
+  "model": "claude-sonnet-5",
+  "summary": "Counts VMAs in /proc/self/maps for comparison against vm.max_map_count; simple line-count with OSError guard, low test priority."
+ },
+ "src/memory.py::_parse_cgroup_memory_value": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a cgroup memory file's text into a byte count, handling v1/v2 'unlimited' sentinels; important edge-case logic worth testing."
+ },
+ "src/memory.py::_parse_kv_kb_bytes": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a 'Key: value kB' line from /proc-style text into bytes; small parsing logic worth a couple of test cases."
+ },
+ "src/memory.py::_parse_proc_cgroup": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses /proc/self/cgroup text into candidate memory-cgroup directory paths for both v1 and v2 hierarchies; key parsing logic worth testing."
+ },
+ "src/memory.py::_read_cgroup_metric": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a cgroup memory metric by walking up job-cgroup directories then falling back to hierarchy roots; complex fallback logic worth testing."
+ },
+ "src/memory.py::_read_int_file": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a file containing a single integer, returning None on failure; trivial wrapper, low test priority."
+ },
+ "src/memory.py::_read_kv_kb_bytes": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a 'Key: value kB' field from a given file path as bytes, or None; thin I/O wrapper around _parse_kv_kb_bytes."
+ },
+ "src/memory.py::_read_meminfo_bytes": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a kB field from /proc/meminfo as bytes; thin wrapper, low test priority on its own."
+ },
+ "src/memory.py::_read_proc_status_bytes": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a VmFoo kB field from /proc/self/status as bytes; thin wrapper, low test priority on its own."
+ },
+ "src/memory.py::_rlimit_as_bytes": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads the soft RLIMIT_AS address-space limit in bytes, or None if unlimited/unavailable; small edge-case logic worth a test."
+ },
+ "src/memory.py::cgroup_memory_current_bytes": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the cgroup's current memory charge in bytes, or None; thin wrapper over _read_cgroup_metric."
+ },
+ "src/memory.py::cgroup_memory_hard_limit_bytes": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the cgroup memory hard limit in bytes (the SLURM mem= ceiling), or None; thin wrapper over _read_cgroup_metric."
+ },
+ "src/memory.py::cgroup_memory_peak_bytes": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the peak memory ever charged to the job's cgroup, or None; thin wrapper over _read_cgroup_metric."
+ },
+ "src/memory.py::log_memory_snapshot": {
+  "model": "claude-sonnet-5",
+  "summary": "Logs two summary lines of RSS/cgroup/DuckDB memory and address-space diagnostics; integration point worth a smoke test for non-raising behavior."
+ },
+ "src/memory.py::process_peak_rss_bytes": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns this process's peak RSS in bytes, correcting for macOS-vs-Linux unit differences in ru_maxrss; platform-specific logic worth testing."
+ },
+ "src/metadata/provenance.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes YAML metadata files describing how download, concord, or combined data files were produced, including provenance and counts."
+ },
+ "src/metadata/provenance.py::write_combined_metadata": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a combined_from record by merging metadata YAML files from multiple sources, then delegates to write_metadata; worth testing for its file-merging and duplicate-name-to-list logic."
+ },
+ "src/metadata/provenance.py::write_concord_metadata": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a concord TSV file to compute triple/curie/predicate/prefix-pair counts and writes them into the metadata file; core counting logic warrants tests."
+ },
+ "src/metadata/provenance.py::write_download_metadata": {
+  "model": "claude-sonnet-5",
+  "summary": "Thin wrapper that calls write_metadata for a downloaded file's provenance; simple enough that tests add little value beyond verifying delegation."
+ },
+ "src/metadata/provenance.py::write_metadata": {
+  "model": "claude-sonnet-5",
+  "summary": "Validates type/name and writes a YAML metadata dict (timestamp, sources, counts, combined_from) to disk; worth testing for validation and output structure."
+ },
+ "src/model/cliques.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Provides a shared helper that builds union-find clique state from identifier and concord files, reused across compendium pipelines."
+ },
+ "src/model/cliques.py::glom_from_files": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads identifier and concord files, applies optional filter/xref-removal hooks, and gloms them into clique state and type maps."
+ },
+ "src/model/compendium_diff.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Diffs cliques between two finished Babel compendium builds, reporting splits, merges, moves, and dropped CURIEs."
+ },
+ "src/model/compendium_diff.py::_format_members": {
+  "model": "claude-sonnet-5",
+  "summary": "Formats up to five sorted member CURIEs with labels into a deterministic display string for CSV output."
+ },
+ "src/model/compendium_diff.py::diff_builds": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads compendium files from two build directories and produces per-file change rows plus a summary of clique-count and membership shifts."
+ },
+ "src/model/compendium_diff.py::diff_compendium": {
+  "model": "claude-sonnet-5",
+  "summary": "Diffs one compendium's cliques between before and after builds, classifying each changed clique's fate (kept, moved, regrouped, dropped, etc)."
+ },
+ "src/model/compendium_diff.py::load_cliques": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a compendium JSONL file into clique membership, leader, label, and type lookups, raising on cliques missing identifiers."
+ },
+ "src/model/compendium_diff.py::load_compendium": {
+  "model": "claude-sonnet-5",
+  "summary": "Streams parsed JSON clique records line by line from a JSONL compendium file."
+ },
+ "src/model/concords.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Audits a concord xref file to find equivalence targets claimed by multiple subjects, a merge hazard, and resolves labels for them."
+ },
+ "src/model/concords.py::OverusedTarget.prefix": {
+  "model": "claude-sonnet-5",
+  "summary": "Extracts the lower-case CURIE prefix from the target string, or empty string if untyped; edge case worth testing."
+ },
+ "src/model/concords.py::OverusedTarget.subject_count": {
+  "model": "claude-sonnet-5",
+  "summary": "Trivial count of claiming subjects; no test needed."
+ },
+ "src/model/concords.py::_sab_token": {
+  "model": "claude-sonnet-5",
+  "summary": "Normalizes a CURIE prefix into the upper-cased token an MRCONSO SAB should start with, applying alias overrides; worth testing for underscore/alias edge cases."
+ },
+ "src/model/concords.py::find_overused_xref_targets": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a concord file and returns sorted targets claimed by enough subjects, optionally filtered by prefix; core logic warranting tests for parsing, thresholds, and errors."
+ },
+ "src/model/concords.py::load_mrconso_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Streams an MRCONSO.RRF file to resolve labels for given CURIEs via code/SAB/language/suppress/TTY-priority matching; complex matching logic that needs tests."
+ },
+ "src/model/glom_diff.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Compares before/after clique states for one Babel source to classify changes as pure-new, expanded, or merged cliques."
+ },
+ "src/model/glom_diff.py::_lookup_table": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a curie-to-frozen-clique lookup from a glom dict, deduplicating frozenset creation by shared object identity."
+ },
+ "src/model/glom_diff.py::cliques_from_compendia": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads one or more JSONL compendium files from disk and returns the set of cliques as frozensets of identifier CURIEs."
+ },
+ "src/model/glom_diff.py::cliques_set": {
+  "model": "claude-sonnet-5",
+  "summary": "Collapses a glom dict-of-shared-sets into a deduplicated frozenset of frozenset cliques."
+ },
+ "src/model/glom_diff.py::diff_cliques": {
+  "model": "claude-sonnet-5",
+  "summary": "Core diff logic: buckets after-state cliques containing source CURIEs into pure-new, expanded, or merged relative to before-state."
+ },
+ "src/model/source.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Scans a Babel build's intermediate outputs to describe how one named source contributes identifiers and cross-references across pipelines."
+ },
+ "src/model/source.py::PipelineContribution._ids_rows": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a source's ids file into (curie, declared_type) tuples, the base data every other PipelineContribution property derives from."
+ },
+ "src/model/source.py::PipelineContribution.all_curies": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the set of all CURIEs the source declared in this pipeline's ids file."
+ },
+ "src/model/source.py::PipelineContribution.concord_pairs": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses the source's concord file into (subject, predicate, object) triples."
+ },
+ "src/model/source.py::PipelineContribution.concord_partner_prefix_counts": {
+  "model": "claude-sonnet-5",
+  "summary": "Counts, per external prefix, how many concord rows link this source to that other vocabulary."
+ },
+ "src/model/source.py::PipelineContribution.curies_by_prefix": {
+  "model": "claude-sonnet-5",
+  "summary": "Buckets the source's CURIEs by prefix, needed by other computations like partner-prefix counting."
+ },
+ "src/model/source.py::PipelineContribution.declared_biolink_types": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the set of distinct biolink types declared in the source's ids file for this pipeline."
+ },
+ "src/model/source.py::PipelineContribution.declared_type_counts": {
+  "model": "claude-sonnet-5",
+  "summary": "Counts how many CURIEs declare each biolink type, with undeclared rows bucketed under an empty string key."
+ },
+ "src/model/source.py::PipelineContribution.declared_types_by_curie": {
+  "model": "claude-sonnet-5",
+  "summary": "Maps each CURIE to its declared biolink type (or None), a lookup used by other properties."
+ },
+ "src/model/source.py::SourceContribution.declared_biolink_types": {
+  "model": "claude-sonnet-5",
+  "summary": "Aggregates declared biolink types across all pipelines the source touches."
+ },
+ "src/model/source.py::SourceContribution.declared_type_counts": {
+  "model": "claude-sonnet-5",
+  "summary": "Sums per-type CURIE counts across all pipelines the source touches."
+ },
+ "src/model/source.py::SourceContribution.pipelines": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the set of pipeline names the source contributes to."
+ },
+ "src/model/source.py::SourceContribution.prefixes": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the set of CURIE prefixes the source uses across all its pipelines."
+ },
+ "src/model/source.py::SourceContribution.total_concord_row_count": {
+  "model": "claude-sonnet-5",
+  "summary": "Sums concord row counts across all pipelines for a total cross-reference count."
+ },
+ "src/model/source.py::SourceContribution.total_identifier_count": {
+  "model": "claude-sonnet-5",
+  "summary": "Sums identifier counts across all pipelines for a total CURIE count."
+ },
+ "src/model/source.py::_pick_examples": {
+  "model": "claude-sonnet-5",
+  "summary": "Selects an evenly-spaced, deterministic sample of example pairs up to a limit, used when summarizing xref groups."
+ },
+ "src/model/source.py::_prefix_of": {
+  "model": "claude-sonnet-5",
+  "summary": "Extracts the prefix portion of a CURIE string, a trivial helper used throughout the module."
+ },
+ "src/model/source.py::discover_source": {
+  "model": "claude-sonnet-5",
+  "summary": "Walks the intermediate build directory to find every pipeline where a named source has ids or concords files, building a SourceContribution."
+ },
+ "src/model/source.py::scan_concords_for_curies": {
+  "model": "claude-sonnet-5",
+  "summary": "Scans all concord files under a directory tree for rows touching a given set of source CURIEs, recording which file asserted each row."
+ },
+ "src/model/source.py::summarize_xref_groups": {
+  "model": "claude-sonnet-5",
+  "summary": "Groups scanned concord rows into join pathways (predicate/prefix-pair/asserter) with counts and sampled examples, sorted by size."
+ },
+ "src/node.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads and assembles per-CURIE node data (synonyms, descriptions, taxa, labels, information content) into normalized Babel clique node records."
+ },
+ "src/node.py::DescriptionFactory.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Sets up a description loader and preloads common/fallback descriptions shared across prefixes from config-listed files."
+ },
+ "src/node.py::DescriptionFactory.get_descriptions": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the set of descriptions for a list of CURIEs, lazily loading per-prefix files and merging in common fallbacks."
+ },
+ "src/node.py::DescriptionFactory.load_descriptions": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a prefix's tab-delimited descriptions file into an in-memory curie-to-descriptions map."
+ },
+ "src/node.py::InformationContentFactory.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads an IC TSV file, mapping URLs to CURIEs via prefix maps and asserting no CURIEs are left unmapped."
+ },
+ "src/node.py::InformationContentFactory.get_ic": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the minimum information-content value across a node's identifiers, or None if none are known."
+ },
+ "src/node.py::NodeFactory.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Initializes a NodeFactory with a biolink toolkit instance and empty caches for ancestors, prefixes, and labels."
+ },
+ "src/node.py::NodeFactory.apply_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Attaches labels to identifiers, applying explicit labels, per-prefix files, common-label fallback, and synonym filtering."
+ },
+ "src/node.py::NodeFactory.clean_list": {
+  "model": "claude-sonnet-5",
+  "summary": "Deduplicates a mixed list of plain identifiers and LabeledIDs, preferring the labeled variant per identifier."
+ },
+ "src/node.py::NodeFactory.create_node": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a normalized clique node record by selecting the preferred identifier ordering and merging labels/prefixes; core node-assembly logic worth testing thoroughly."
+ },
+ "src/node.py::NodeFactory.get_ancestors": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns and caches the Biolink class URI ancestor chain for a given node type."
+ },
+ "src/node.py::NodeFactory.get_prefixes": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns and caches the allowed, deduplicated CURIE prefixes for a Biolink type, optionally allowing an empty result."
+ },
+ "src/node.py::NodeFactory.load_extra_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads a prefix's extra labels TSV file into memory, warning and skipping if the label directory or prefix is missing."
+ },
+ "src/node.py::NodeFactory.make_json_id": {
+  "model": "claude-sonnet-5",
+  "summary": "Converts an identifier (plain or LabeledID) into the {'identifier', 'label'} dict form used in node output."
+ },
+ "src/node.py::SynonymFactory.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Sets up a synonym loader and preloads common/fallback synonyms shared across prefixes from config-listed files."
+ },
+ "src/node.py::SynonymFactory.get_synonyms": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns filtered synonyms for a list of CURIEs, lazily loading per-prefix files and merging in common fallbacks."
+ },
+ "src/node.py::SynonymFactory.load_synonyms": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a prefix's label and synonym TSV files into an in-memory curie-to-(predicate,synonym) map."
+ },
+ "src/node.py::TSVSQLiteLoader.__del__": {
+  "model": "claude-sonnet-5",
+  "summary": "Ensures SQLite connections are closed when the loader object is garbage collected."
+ },
+ "src/node.py::TSVSQLiteLoader.__exit__": {
+  "model": "claude-sonnet-5",
+  "summary": "Closes SQLite connections when used as a context manager."
+ },
+ "src/node.py::TSVSQLiteLoader.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Validates the supported file format and initializes the loader's per-prefix SQLite connection registry."
+ },
+ "src/node.py::TSVSQLiteLoader.__str__": {
+  "model": "claude-sonnet-5",
+  "summary": "Formats a human-readable summary of the loader's state including per-prefix row counts."
+ },
+ "src/node.py::TSVSQLiteLoader.close": {
+  "model": "claude-sonnet-5",
+  "summary": "Closes all open per-prefix SQLite connections and clears the registry."
+ },
+ "src/node.py::TSVSQLiteLoader.get_curies": {
+  "model": "claude-sonnet-5",
+  "summary": "Looks up related CURIEs for a batch of input CURIEs, grouping by prefix and lazily loading each prefix's SQLite table; key query path worth testing."
+ },
+ "src/node.py::TSVSQLiteLoader.get_sqlite_counts": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns a dict of row counts per loaded prefix's SQLite table."
+ },
+ "src/node.py::TSVSQLiteLoader.load_prefix": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads a prefix's TSV file into an in-memory SQLite table with an index, or records that none exists; nontrivial ingestion logic worth testing."
+ },
+ "src/node.py::TaxonFactory.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Wraps a TSVSQLiteLoader configured for loading per-prefix taxa mapping files."
+ },
+ "src/node.py::TaxonFactory.close": {
+  "model": "claude-sonnet-5",
+  "summary": "Closes the underlying TSVSQLiteLoader's SQLite connections."
+ },
+ "src/node.py::TaxonFactory.get_taxa": {
+  "model": "claude-sonnet-5",
+  "summary": "Looks up taxa CURIEs for a list of input CURIEs via the underlying SQLite loader."
+ },
+ "src/node.py::TaxonFactory.load_taxa": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads a given prefix's taxa file into the underlying SQLite loader."
+ },
+ "src/node.py::pubchemsort": {
+  "model": "claude-sonnet-5",
+  "summary": "Reorders duplicate PubChem compound identifiers to pick the best-labeled one first, using label-matching and length heuristics; tricky tie-breaking logic worth testing."
+ },
+ "src/predicates.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Defines constant RDF/OWL/SKOS/Biolink predicate URI strings used consistently across synonym and label TSV generation; no functions, so nothing to unit test."
+ },
+ "src/prefixes.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Defines constant string names for CURIE prefixes (identifier namespaces) used consistently across Babel's codebase; no functions, so no unit tests needed."
+ },
+ "src/print_unmerged.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Debug script that prints sample entries from a Babel compendium file: singleton records or records with too many equivalent identifiers."
+ },
+ "src/print_unmerged.py::assess_big": {
+  "model": "claude-sonnet-5",
+  "summary": "Prints up to 20 compendium records whose equivalent_identifiers list exceeds a given size, then exits; needs a test for the threshold and cutoff logic."
+ },
+ "src/print_unmerged.py::assess_singles": {
+  "model": "claude-sonnet-5",
+  "summary": "Prints up to 100 compendium records with exactly one equivalent identifier matching a prefix, then exits; needs a test for the filter and cutoff logic."
+ },
+ "src/properties.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Defines a Property dataclass and PropertyList container for loading, storing, and querying CURIE properties (like alternative IDs) from JSONL files."
+ },
+ "src/properties.py::Property.__post_init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Validates that a Property's predicate is one of the supported predicates, raising ValueError otherwise."
+ },
+ "src/properties.py::Property.from_dict": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a Property from a dict, rejecting unexpected keys with a ValueError."
+ },
+ "src/properties.py::Property.to_json_line": {
+  "model": "claude-sonnet-5",
+  "summary": "Serializes a Property to a JSONL string (with trailing newline) for writing to file."
+ },
+ "src/properties.py::Property.valid_keys": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the list of field names accepted when constructing a Property from a dict."
+ },
+ "src/properties.py::PropertyList.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Initializes empty internal storage: a set of all properties and a dict of properties indexed by CURIE."
+ },
+ "src/properties.py::PropertyList.add_properties": {
+  "model": "claude-sonnet-5",
+  "summary": "Adds a set of Property objects to the list, updating both the flat set and the per-CURIE index, returning count of newly added."
+ },
+ "src/properties.py::PropertyList.add_properties_jsonl_gz": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a gzipped JSONL properties file and adds all entries to the PropertyList."
+ },
+ "src/properties.py::PropertyList.count_unique": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the total number of unique properties currently stored."
+ },
+ "src/properties.py::PropertyList.get_all": {
+  "model": "claude-sonnet-5",
+  "summary": "Retrieves all properties for a given CURIE, optionally filtered by predicate, raising ValueError for unsupported predicates."
+ },
+ "src/properties.py::PropertyList.properties": {
+  "model": "claude-sonnet-5",
+  "summary": "Property accessor exposing the internal set of all stored Property objects."
+ },
+ "src/reports/compendia_per_file_reports.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Generates and summarizes per-file JSON reports on compendia contents (CURIE prefixes, biolink types, clique stats) for QC."
+ },
+ "src/reports/compendia_per_file_reports.py::assert_files_in_directory": {
+  "model": "claude-sonnet-5",
+  "summary": "Asserts a directory contains exactly the expected files and writes a confirmation report; worth testing for correct set-diff logic and .nfs file filtering."
+ },
+ "src/reports/compendia_per_file_reports.py::generate_content_report_for_compendium": {
+  "model": "claude-sonnet-5",
+  "summary": "Streams a JSONL compendium file and tallies prefix, biolink type, and label/description counts into a JSON report; core aggregation logic worth testing."
+ },
+ "src/reports/compendia_per_file_reports.py::get_datetime_as_string": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the current timestamp as an ISO8601 string; trivial wrapper, low test priority."
+ },
+ "src/reports/compendia_per_file_reports.py::summarize_content_report_for_compendia": {
+  "model": "claude-sonnet-5",
+  "summary": "Aggregates multiple per-compendium JSON reports into one summary report; worth testing for correct merging of ints vs dict counters."
+ },
+ "src/reports/duckdb_reports.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Generates DuckDB-based diagnostic reports (duplicate cliques, duplicate CURIEs, prefix stats, label lengths) from Babel's Parquet compendia using memory-conscious spillable SQL aggregates."
+ },
+ "src/reports/duckdb_reports.py::check_for_duplicate_clique_leaders": {
+  "model": "claude-sonnet-5",
+  "summary": "Finds clique leaders repeated across multiple Clique.parquet files and writes their filenames, types, and counts to a TSV."
+ },
+ "src/reports/duckdb_reports.py::check_for_duplicate_curies": {
+  "model": "claude-sonnet-5",
+  "summary": "Finds CURIEs assigned to more than one clique leader and writes their conflicting clique leaders/filenames to a TSV."
+ },
+ "src/reports/duckdb_reports.py::check_for_identically_labeled_cliques": {
+  "model": "claude-sonnet-5",
+  "summary": "Finds cliques sharing the same lowercased preferred name (via hashed grouping to bound memory) and writes the pairs to a TSV."
+ },
+ "src/reports/duckdb_reports.py::generate_prefix_report": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a combined JSON report of exact/approximate CURIE and clique counts broken down by prefix, filename, and clique leader prefix."
+ },
+ "src/reports/duckdb_reports.py::get_label_distribution": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes a CSV histogram of clique label lengths with one example CURIE/label per length bucket."
+ },
+ "src/reports/prefix_comparison.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Compares a build's prefix report against a prior release's baseline and writes CSV/Markdown diff summaries."
+ },
+ "src/reports/prefix_comparison.py::_by_clique_prefix_counts": {
+  "model": "claude-sonnet-5",
+  "summary": "Flattens a report's by_clique structure into a dict keyed by (filename, clique leader prefix, curie prefix); needs a test for correct flattening."
+ },
+ "src/reports/prefix_comparison.py::_change": {
+  "model": "claude-sonnet-5",
+  "summary": "Computes absolute change and a formatted percent string between previous and current values, handling zero-previous edge cases; worth testing for NEW/-100%/0.0% branches."
+ },
+ "src/reports/prefix_comparison.py::_load_report": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads and parses a JSON report file; trivial wrapper, low test priority."
+ },
+ "src/reports/prefix_comparison.py::_overall_metric_pairs": {
+  "model": "claude-sonnet-5",
+  "summary": "Yields (metric, previous, current) triples for CURIE/clique totals and per-filename CURIE totals; should be tested for correct pairing and sorting."
+ },
+ "src/reports/prefix_comparison.py::_per_filename_curie_totals": {
+  "model": "claude-sonnet-5",
+  "summary": "Sums per-file curie-prefix occurrence counts across all cliques into a per-filename total; needs a test for correct aggregation."
+ },
+ "src/reports/prefix_comparison.py::_summary_sentence": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a human-readable sentence describing a prefix count change (new/removed/more/fewer); good candidate for tests covering each branch."
+ },
+ "src/reports/prefix_comparison.py::_write_csv": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes a header and rows to a CSV file; simple I/O helper, low test priority."
+ },
+ "src/reports/prefix_comparison.py::_write_markdown": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes the full Markdown comparison report including overall and notable-change sections; worth testing for correct formatting and truncation logic."
+ },
+ "src/reports/prefix_comparison.py::baseline_path": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds the file path to a release's committed prefix report; trivial, low test priority."
+ },
+ "src/reports/prefix_comparison.py::generate_prefix_comparison": {
+  "model": "claude-sonnet-5",
+  "summary": "Main entry point that loads reports, computes diffs, and writes comparison outputs, including a self-comparison guard; important to test for the raised ValueError and missing-baseline path."
+ },
+ "src/reports/prefix_comparison.py::list_release_names": {
+  "model": "claude-sonnet-5",
+  "summary": "Lists release directories with a committed prefix report, sorted oldest first, raising on malformed release names; needs tests for skip/raise/sort behavior."
+ },
+ "src/reports/prefix_comparison.py::parse_release_date": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses a YYYYmonDD release name string into a date object, raising ValueError on invalid input; good candidate for input-validation tests."
+ },
+ "src/reports/report_tables.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Generates CSV report tables (prefixes, cliques, mapping sources) from Babel's JSON/YAML pipeline reports for at-a-glance summaries."
+ },
+ "src/reports/report_tables.py::extract_combined_from": {
+  "model": "claude-sonnet-5",
+  "summary": "Recursively walks a metadata object/list and collects every nested `combined_from` entry keyed by path, raising on unexpected types."
+ },
+ "src/reports/report_tables.py::generate_cliques_table": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a combined prefix report and writes a CSV summarizing each compendium file's CURIE totals, clique-leader prefixes, and CURIE prefixes by pipeline."
+ },
+ "src/reports/report_tables.py::generate_mapping_sources_table": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads metadata YAML files, dedupes concord objects across files, and writes a CSV of mapping sources with cross-reference and prefix counts."
+ },
+ "src/reports/report_tables.py::generate_prefix_table": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads a combined prefix report's by-prefix section and writes a CSV of CURIE counts and per-filename breakdowns sorted by distinct count."
+ },
+ "src/reports/source_impact.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Renders a source's impact on Babel's identifier cliques as Markdown and JSON reports from diff and contribution data."
+ },
+ "src/reports/source_impact.py::_curie_url": {
+  "model": "claude-sonnet-5",
+  "summary": "Expands a CURIE to an IRI using the optional expander, returning None if unset or on failure."
+ },
+ "src/reports/source_impact.py::_detail_link": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a Markdown bullet linking to a detail file, or returns None when no details directory is given."
+ },
+ "src/reports/source_impact.py::_distinct_label_count": {
+  "model": "claude-sonnet-5",
+  "summary": "Counts distinct case-folded labels among a clique's CURIEs to flag cliques worth human review."
+ },
+ "src/reports/source_impact.py::_expanded_rank": {
+  "model": "claude-sonnet-5",
+  "summary": "Computes a deterministic sort key ranking an expanded clique's review-worthiness for sampling."
+ },
+ "src/reports/source_impact.py::_fmt": {
+  "model": "claude-sonnet-5",
+  "summary": "Formats an integer with thousands separators for display."
+ },
+ "src/reports/source_impact.py::_normalize_markdown": {
+  "model": "claude-sonnet-5",
+  "summary": "Inserts blank lines before list blocks and strips trailing blanks to satisfy markdown lint rules."
+ },
+ "src/reports/source_impact.py::_percent": {
+  "model": "claude-sonnet-5",
+  "summary": "Formats a numerator/denominator ratio as a percentage string, handling zero denominators."
+ },
+ "src/reports/source_impact.py::_pure_new_rank": {
+  "model": "claude-sonnet-5",
+  "summary": "Computes a deterministic sort key ranking a pure-new clique's review-worthiness for sampling."
+ },
+ "src/reports/source_impact.py::_reg_marker": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns a bold warning marker when a CURIE's prefix isn't registered for its clique's biolink type."
+ },
+ "src/reports/source_impact.py::_render_clique_impact": {
+  "model": "claude-sonnet-5",
+  "summary": "Renders the clique-impact section (new/expanded/merged clique stats and samples) for each pipeline."
+ },
+ "src/reports/source_impact.py::_render_clique_impact._rank": {
+  "model": "claude-sonnet-5",
+  "summary": "Inner sort-key helper selecting an expanded-clique sample's review-worthiness rank."
+ },
+ "src/reports/source_impact.py::_render_curie_entry": {
+  "model": "claude-sonnet-5",
+  "summary": "Renders one CURIE as a bulleted line with optional PURL link, label, and marker text."
+ },
+ "src/reports/source_impact.py::_render_join_pathways": {
+  "model": "claude-sonnet-5",
+  "summary": "Renders the table of all asserted cross-reference pathways touching the source, not just its own."
+ },
+ "src/reports/source_impact.py::_render_remote_section": {
+  "model": "claude-sonnet-5",
+  "summary": "Renders the remote-comparison summary section comparing local vs. remote clique counts."
+ },
+ "src/reports/source_impact.py::biolink_registration_note": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a short reminder message that a CURIE's prefix needs registering in the Biolink Model."
+ },
+ "src/reports/source_impact.py::clique_leader": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the lexicographically smallest CURIE in a clique, used as a stable identifier for it."
+ },
+ "src/reports/source_impact.py::curie_label": {
+  "model": "claude-sonnet-5",
+  "summary": "Looks up a CURIE's preferred label from the per-prefix labels map."
+ },
+ "src/reports/source_impact.py::load_labels_for_prefixes": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads per-prefix CURIE-to-label maps from label files on disk, optionally filtered to needed CURIEs."
+ },
+ "src/reports/source_impact.py::preferred_curie": {
+  "model": "claude-sonnet-5",
+  "summary": "Picks the highest-priority CURIE in a clique per the biolink type's prefix-priority list."
+ },
+ "src/reports/source_impact.py::prefix_of": {
+  "model": "claude-sonnet-5",
+  "summary": "Extracts the prefix portion of a CURIE string before the colon."
+ },
+ "src/reports/source_impact.py::prefix_survives": {
+  "model": "claude-sonnet-5",
+  "summary": "Predicts whether a CURIE's prefix would survive Babel's compendium-writing prefix filter."
+ },
+ "src/reports/source_impact.py::render_json": {
+  "model": "claude-sonnet-5",
+  "summary": "Serializes a source's contribution and clique diffs into a structured JSON report payload."
+ },
+ "src/reports/source_impact.py::render_markdown": {
+  "model": "claude-sonnet-5",
+  "summary": "Assembles the full human-readable Markdown source-impact report from contribution and diff data."
+ },
+ "src/reports/source_impact.py::sort_clique_for_display": {
+  "model": "claude-sonnet-5",
+  "summary": "Orders a clique's CURIEs to mirror the compendium writer's prefix-priority-then-lexicographic order."
+ },
+ "src/reports/source_impact.py::sort_clique_for_display.sort_key": {
+  "model": "claude-sonnet-5",
+  "summary": "Inner key function ranking a CURIE by its prefix's priority index, then lexicographically."
+ },
+ "src/reports/source_impact_details.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes detail CSV/JSON files (new cliques, modified cliques, new xrefs) that SMEs review alongside the source-impact markdown report."
+ },
+ "src/reports/source_impact_details.py::_biolink_type_for": {
+  "model": "claude-sonnet-5",
+  "summary": "Looks up the Biolink type assigned to a clique for a given pipeline using the lookup context's classifier; worth testing for correct fallback when no classifier exists."
+ },
+ "src/reports/source_impact_details.py::_fmt_bool": {
+  "model": "claude-sonnet-5",
+  "summary": "Formats a tri-state boolean as 'true'/'false'/'' for CSV cells; simple but easy to get the None case wrong."
+ },
+ "src/reports/source_impact_details.py::_modified_cliques": {
+  "model": "claude-sonnet-5",
+  "summary": "Flattens expanded and merged clique diffs across all pipelines into a normalized, sorted list; core transformation worth testing for added/preexisting split and sort order."
+ },
+ "src/reports/source_impact_details.py::_write_rows": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes a CSV header and rows to a file with LF line endings for deterministic output; worth a smoke test for the newline/encoding behavior."
+ },
+ "src/reports/source_impact_details.py::write_detail_files": {
+  "model": "claude-sonnet-5",
+  "summary": "Orchestrates writing all six detail files into a source's output subdirectory and returns row counts; integration point worth testing."
+ },
+ "src/reports/source_impact_details.py::write_modified_cliques_csv": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes one row per source identifier landing in a modified clique, flagged added/preexisting with survival predictions; complex logic worth testing."
+ },
+ "src/reports/source_impact_details.py::write_modified_cliques_json": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes full before/after JSON structure for every modified clique including per-identifier survival details; worth testing for schema correctness."
+ },
+ "src/reports/source_impact_details.py::write_modified_cliques_json.members": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a sorted list of {id, label} dicts for a clique's members; small helper worth covering via its parent's test."
+ },
+ "src/reports/source_impact_details.py::write_new_cliques_csv": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes ranked, capped rows for pure-new cliques with survival prediction columns; ranking/capping logic is worth dedicated tests."
+ },
+ "src/reports/source_impact_details.py::write_new_xrefs_csv": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes the full table of every concord row touching a source CURIE, tagging status as added or from another source; worth testing status logic."
+ },
+ "src/reports/source_impact_details.py::write_new_xrefs_summary_csv": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes the committed aggregate xref summary, one row per group example with repeated group columns; worth testing row expansion and ordering."
+ },
+ "src/sdfreader.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses ChEBI SDF chemical files into per-entry dictionaries keyed by ChEBI ID, extracting selected tag values."
+ },
+ "src/sdfreader.py::chebi_sdf_entry_to_dict": {
+  "model": "claude-sonnet-5",
+  "summary": "Converts one SDF record's lines into a (chebi_id, dict) pair, keeping only requested normalized tags \u2014 worth testing for tag/value parsing correctness."
+ },
+ "src/sdfreader.py::normalize_sdf_tag": {
+  "model": "claude-sonnet-5",
+  "summary": "Normalizes a raw SDF tag line into a consistent lookup key, including a special-case formulae\u2192formula fold \u2014 worth testing for that edge case."
+ },
+ "src/sdfreader.py::read_sdf": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads an SDF file, splits it into entries on '$$$$', and builds the full chebiid -> properties mapping \u2014 worth testing for correct chunking/boundary handling."
+ },
+ "src/snakefiles/util.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Shared Snakemake helper functions for computing DuckDB memory limits, gzipping output files, and listing Babel compendia/synonym output files by config."
+ },
+ "src/snakefiles/util.py::duckdb_memory_limit_mb": {
+  "model": "claude-sonnet-5",
+  "summary": "Converts a Snakemake mem_mb resource value into a smaller DuckDB memory limit by multiplying by a fraction; worth testing for correct rounding/casting."
+ },
+ "src/snakefiles/util.py::get_all_compendia": {
+  "model": "claude-sonnet-5",
+  "summary": "Concatenates many config list entries into the full list of compendia output filenames; testable via a simple fixture config dict."
+ },
+ "src/snakefiles/util.py::get_all_gzipped": {
+  "model": "claude-sonnet-5",
+  "summary": "Appends '.gz' to every filename in a list; trivial pure function, low test priority but easy to cover."
+ },
+ "src/snakefiles/util.py::get_all_synonyms": {
+  "model": "claude-sonnet-5",
+  "summary": "Concatenates config list entries into the full (duplicated) list of synonym output filenames including drug-chemical-conflated outputs."
+ },
+ "src/snakefiles/util.py::get_all_synonyms_except_drugchemicalconflated": {
+  "model": "claude-sonnet-5",
+  "summary": "Concatenates config list entries into the synonym filename list, excluding drug-chemical-conflated outputs."
+ },
+ "src/snakefiles/util.py::get_all_synonyms_with_drugchemicalconflated": {
+  "model": "claude-sonnet-5",
+  "summary": "Concatenates config list entries into the synonym filename list, substituting drug-chemical-conflated outputs for plain chemical outputs."
+ },
+ "src/snakefiles/util.py::gzip_files": {
+  "model": "claude-sonnet-5",
+  "summary": "Gzip-compresses each file in a list to a new '.gz' file without deleting the original; worth testing for correct output content and file handling."
+ },
+ "src/snakefiles/util.py::write_done": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes a 'done' marker file; contains a bug (print(..., f) instead of print(..., file=f)) making it a good candidate for a test."
+ },
+ "src/synonyms/filter.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads a YAML rules file to filter obsolete/synonym labels from Babel output by exact, substring, or regex match, optionally scoped by node type."
+ },
+ "src/synonyms/filter.py::SynonymFilter.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Initializes counters and triggers loading filter entries from the given YAML file; test that state is set even if load fails."
+ },
+ "src/synonyms/filter.py::SynonymFilter._load": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses the YAML config into _FilterEntry objects, handling missing file, invalid actions, and malformed/conflicting entries \u2014 many edge cases worth testing."
+ },
+ "src/synonyms/filter.py::SynonymFilter.should_suppress": {
+  "model": "claude-sonnet-5",
+  "summary": "Core decision logic: matches a label against entries with type-scoping, logs/counts matches, and returns whether to suppress it \u2014 high-value target for tests."
+ },
+ "src/synonyms/filter.py::_FilterEntry.matches": {
+  "model": "claude-sonnet-5",
+  "summary": "Checks a lowercased label against the entry's pattern, exact, or partial match rule; small but branchy, worth unit testing."
+ },
+ "src/synonyms/filter.py::get_synonym_filter": {
+  "model": "claude-sonnet-5",
+  "summary": "Lazily constructs and caches a singleton SynonymFilter using deferred config/logger imports; mainly wiring, lower test priority."
+ },
+ "src/synonyms/synonymconflation.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Merges synonym records across CURIEs that a conflation file says represent the same concept, combining names, types, and taxa into unified entries."
+ },
+ "src/synonyms/synonymconflation.py::conflate_synonyms": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads conflation and compendia files to build an ID-mapping index, then rewrites synonym records, merging conflated CURIEs into consolidated entries and passing through unconflated ones."
+ },
+ "src/tools/clique_diff/cli.py": {
+  "model": "claude-sonnet-5",
+  "summary": "CLI tool that diffs cliques between two Babel compendium builds and writes CSV/JSON reports of changes."
+ },
+ "src/tools/clique_diff/cli.py::main": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses CLI arguments, runs the compendium diff, writes CSV and optional JSON output, and prints a summary; needs tests for argument handling and output wiring."
+ },
+ "src/tools/clique_diff/cli.py::write_csv": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes change rows to a deterministically sorted, LF-terminated CSV file; worth testing for correct sort order and line-ending stability."
+ },
+ "src/tools/memory/estimate_rdf_load_memory.py": {
+  "model": "claude-sonnet-5",
+  "summary": "CLI that streams RDF files into an in-memory pyoxigraph store, samples RSS, and extrapolates peak memory needed for a full load."
+ },
+ "src/tools/memory/estimate_rdf_load_memory.py::_macos_rss_fn": {
+  "model": "claude-sonnet-5",
+  "summary": "macOS-only ctypes binding to proc_pidinfo that reads resident set size without forking a subprocess."
+ },
+ "src/tools/memory/estimate_rdf_load_memory.py::current_rss_gib": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the process's current (non-peak) RSS in GiB, trying /proc, then macOS ctypes, then ps, then peak RSS as fallbacks."
+ },
+ "src/tools/memory/estimate_rdf_load_memory.py::format_for": {
+  "model": "claude-sonnet-5",
+  "summary": "Resolves the pyoxigraph RdfFormat for a file from a CLI override or its extension, raising on unknown values."
+ },
+ "src/tools/memory/estimate_rdf_load_memory.py::main": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses CLI args, loads input files in batches while printing RSS-based projections, and reports the estimated or actual peak memory."
+ },
+ "src/tools/memory/estimate_rdf_load_memory.py::peak_rss_gib": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the process's peak RSS in GiB via getrusage, normalizing units between macOS and Linux."
+ },
+ "src/tools/overused_xrefs/cli.py": {
+  "model": "claude-sonnet-5",
+  "summary": "CLI that audits a concord file for xref targets claimed by many subjects and writes a labeled long-format CSV report."
+ },
+ "src/tools/overused_xrefs/cli.py::main": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses CLI args, runs the overused-target analysis, resolves labels, and writes the sorted long-format CSV; worth testing for arg handling and row/sort correctness."
+ },
+ "src/tools/overused_xrefs/cli.py::resolve_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a CURIE-to-label map from per-prefix label files with an MRCONSO fallback, raising if MRCONSO resolves nothing; worth testing for the prefix case-sensitivity and empty-fallback error path."
+ },
+ "src/tools/slurm/__main__.py": {
+  "model": "claude-sonnet-5",
+  "summary": "CLI entry point that parses arguments and dispatches to the errors or resources SLURM analysis subcommands."
+ },
+ "src/tools/slurm/__main__.py::main": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds the argument parser with errors/resources subparsers, parses CLI args, and invokes the selected subcommand's handler."
+ },
+ "src/tools/slurm/errors.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a deduplicated, human-readable report of failing SLURM rules and a job status summary from Babel's Snakemake error logs."
+ },
+ "src/tools/slurm/errors.py::_add_args": {
+  "model": "claude-sonnet-5",
+  "summary": "Defines the shared CLI arguments (version, logs dir, markdown, traceback-only, line cap, logs flag) reused by both the subparser and standalone entry point."
+ },
+ "src/tools/slurm/errors.py::_fmt_duration": {
+  "model": "claude-sonnet-5",
+  "summary": "Formats a duration in seconds as an 'HhMMm' or 'MMm' string; small pure function worth a quick unit test for edge cases (0s, exactly 1h)."
+ },
+ "src/tools/slurm/errors.py::add_subparser": {
+  "model": "claude-sonnet-5",
+  "summary": "Registers the 'errors' subcommand and its arguments on a parent argparse subparsers object."
+ },
+ "src/tools/slurm/errors.py::build_report": {
+  "model": "claude-sonnet-5",
+  "summary": "Groups failing rules by identical error content and renders them as plain-text or markdown sections, with traceback filtering and truncation options."
+ },
+ "src/tools/slurm/errors.py::main": {
+  "model": "claude-sonnet-5",
+  "summary": "Standalone CLI entry point that builds an argument parser and dispatches to run(); mostly wiring."
+ },
+ "src/tools/slurm/errors.py::print_job_summary": {
+  "model": "claude-sonnet-5",
+  "summary": "Prints a categorized (completed/failed/still-running) summary of every job attempt with timing details, the core logic most likely to need tests."
+ },
+ "src/tools/slurm/errors.py::run": {
+  "model": "claude-sonnet-5",
+  "summary": "Locates the target .err log file, optionally prints the deduplicated error report, then always prints the job summary; the main orchestration path worth an integration test."
+ },
+ "src/tools/slurm/parse.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses Snakemake/SLURM run artifacts (benchmarks, efficiency reports, rule logs, sbatch error logs, snakefile resources) into structured data for the babel-slurm reporting tools."
+ },
+ "src/tools/slurm/parse.py::Benchmark.cores_used": {
+  "model": "claude-sonnet-5",
+  "summary": "Converts a benchmark's mean_load percentage into an approximate core count; simple arithmetic but worth a test to confirm the 100%%==1-core convention."
+ },
+ "src/tools/slurm/parse.py::_collapse_progress_noise": {
+  "model": "claude-sonnet-5",
+  "summary": "Collapses runs of DuckDB progress-bar redraw lines into a single elision marker; stateful line-scanning logic worth testing for boundary/adjacent-run handling."
+ },
+ "src/tools/slurm/parse.py::_collect_memory_diagnostics": {
+  "model": "claude-sonnet-5",
+  "summary": "Filters and de-duplicates DuckDB memory-diagnostic lines from a log by marker substring match; worth testing dedup and ordering behavior."
+ },
+ "src/tools/slurm/parse.py::_efficiency_csvs": {
+  "model": "claude-sonnet-5",
+  "summary": "Resolves all efficiency_report CSV shard paths from a file, directory, or fallback glob, raising if none found; branching path-resolution logic worth testing."
+ },
+ "src/tools/slurm/parse.py::_parse_resource": {
+  "model": "claude-sonnet-5",
+  "summary": "Converts a declared resource value with unit suffix (e.g. '512G', '7h') into an int in canonical units, or None if the unit is invalid for that key; unit-conversion edge cases need tests."
+ },
+ "src/tools/slurm/parse.py::_parse_ts": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses an ISO timestamp string, normalizing a bare \u00b1HHMM offset to \u00b1HH:MM for older Python compatibility; regex substitution worth a test."
+ },
+ "src/tools/slurm/parse.py::_to_float": {
+  "model": "claude-sonnet-5",
+  "summary": "Safely converts a cell string to float, treating missing/NA/dash markers and unparseable values as 0.0; core helper used everywhere, worth testing edge cases."
+ },
+ "src/tools/slurm/parse.py::declared_runtime_min": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads the declared runtime= minutes value from a job's per-rule log file, falling back to a default if missing; file-parsing logic worth testing."
+ },
+ "src/tools/slurm/parse.py::extract_error_content": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds the report-ready text of a failed rule's log, cleaning progress-bar noise, capping length with head/tail elision, and appending memory diagnostics; complex multi-step logic needing tests."
+ },
+ "src/tools/slurm/parse.py::find_err_file": {
+  "model": "claude-sonnet-5",
+  "summary": "Locates the main sbatch-<version>.err control-node log by explicit version or most-recently-modified match; branching lookup logic worth testing."
+ },
+ "src/tools/slurm/parse.py::log_relative": {
+  "model": "claude-sonnet-5",
+  "summary": "Extracts the logs-dir-relative path (rule_FOO/.../N.log) from a remote absolute log path; small string-splitting logic worth a quick test."
+ },
+ "src/tools/slurm/parse.py::parse_failures": {
+  "model": "claude-sonnet-5",
+  "summary": "Extracts (rule_name, log_path) pairs for failed rules from the main Snakemake error log by scanning for rule/log line pairs; stateful parsing worth testing."
+ },
+ "src/tools/slurm/parse.py::parse_job_events": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses SLURM job submit/finish/error lines from the error log into a timeline of JobEvent attempts, handling retries per snakemake jobid; complex stateful logic needing thorough tests."
+ },
+ "src/tools/slurm/parse.py::read_benchmarks": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads all benchmark TSV files in a directory into per-rule Benchmark objects, taking column-wise worst case across rows; file I/O and aggregation logic worth testing."
+ },
+ "src/tools/slurm/parse.py::read_efficiency_report": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads and merges all SLURM efficiency report CSV shards into per-rule EfficiencyRow objects, keeping worst-case values across duplicates; merge logic worth testing."
+ },
+ "src/tools/slurm/parse.py::read_rule_logs": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads each rule's newest per-rule log file to extract declared mem/runtime/cpus resources via regex; file selection and regex parsing worth testing."
+ },
+ "src/tools/slurm/parse.py::read_snakefile_resources": {
+  "model": "claude-sonnet-5",
+  "summary": "Parses all *.snakefile files in a directory to extract each rule's statically declared resources block, tracking unparseable declarations; complex line-state-machine parsing needing thorough tests."
+ },
+ "src/tools/slurm/resources.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Analyzes SLURM benchmark and efficiency data to recommend right-sized memory/CPU/runtime limits per Snakemake rule."
+ },
+ "src/tools/slurm/resources.py::Recommendation.mem_pct": {
+  "model": "claude-sonnet-5",
+  "summary": "Computes actual memory used as a percentage of requested memory for a rule."
+ },
+ "src/tools/slurm/resources.py::Recommendation.wall_pct": {
+  "model": "claude-sonnet-5",
+  "summary": "Computes wall-clock time as a percentage of the runtime limit for a rule."
+ },
+ "src/tools/slurm/resources.py::_add_args": {
+  "model": "claude-sonnet-5",
+  "summary": "Registers the CLI arguments (safety factor, floor, defaults, snakefile dir, CSV path) shared by both entry points."
+ },
+ "src/tools/slurm/resources.py::_fmt_gb": {
+  "model": "claude-sonnet-5",
+  "summary": "Formats a MB value as a human-readable gigabyte string for report output."
+ },
+ "src/tools/slurm/resources.py::_fmt_min": {
+  "model": "claude-sonnet-5",
+  "summary": "Formats a minutes value as minutes or hours depending on magnitude for report output."
+ },
+ "src/tools/slurm/resources.py::_label": {
+  "model": "claude-sonnet-5",
+  "summary": "Formats a rule's display label, annotating it with its instance count when a wildcard rule."
+ },
+ "src/tools/slurm/resources.py::add_subparser": {
+  "model": "claude-sonnet-5",
+  "summary": "Wires the resources analysis command into a parent argparse subcommand group."
+ },
+ "src/tools/slurm/resources.py::analyze": {
+  "model": "claude-sonnet-5",
+  "summary": "Core pipeline: joins actual usage against requested resources per rule and builds classified recommendations."
+ },
+ "src/tools/slurm/resources.py::build_markdown": {
+  "model": "claude-sonnet-5",
+  "summary": "Renders the list of recommendations into a full Markdown report with summary stats and tables."
+ },
+ "src/tools/slurm/resources.py::detect_run_default_mem_mb": {
+  "model": "claude-sonnet-5",
+  "summary": "Infers the cluster-wide default memory a run used by finding the modal requested memory value."
+ },
+ "src/tools/slurm/resources.py::group_by_rule": {
+  "model": "claude-sonnet-5",
+  "summary": "Buckets per-instance artifacts (benchmarks, efficiency rows) under their owning rule name."
+ },
+ "src/tools/slurm/resources.py::main": {
+  "model": "claude-sonnet-5",
+  "summary": "CLI entry point that builds the top-level parser and dispatches to run()."
+ },
+ "src/tools/slurm/resources.py::recommend_cpus": {
+  "model": "claude-sonnet-5",
+  "summary": "Rounds mean cores used up to a whole CPU count, minimum 1."
+ },
+ "src/tools/slurm/resources.py::recommend_mem_mb": {
+  "model": "claude-sonnet-5",
+  "summary": "Rounds actual memory times a safety factor up to the next bucketed size, respecting a floor."
+ },
+ "src/tools/slurm/resources.py::recommend_runtime_min": {
+  "model": "claude-sonnet-5",
+  "summary": "Rounds wall time times a safety factor up to the next bucketed runtime limit in minutes."
+ },
+ "src/tools/slurm/resources.py::rule_for_benchmark": {
+  "model": "claude-sonnet-5",
+  "summary": "Maps a per-instance artifact key (e.g. wildcard benchmark filename) back to its owning rule name."
+ },
+ "src/tools/slurm/resources.py::run": {
+  "model": "claude-sonnet-5",
+  "summary": "Validates the run directory, invokes analyze(), and prints/writes the resulting report and CSV."
+ },
+ "src/tools/slurm/resources.py::worst_case": {
+  "model": "claude-sonnet-5",
+  "summary": "Folds a rule's multiple wildcard-instance benchmarks into one worst-case-per-column benchmark."
+ },
+ "src/tools/slurm/resources.py::write_csv": {
+  "model": "claude-sonnet-5",
+  "summary": "Writes the full per-rule recommendation table to a CSV file."
+ },
+ "src/tools/source_impact_report/cli.py": {
+  "model": "claude-sonnet-5",
+  "summary": "CLI that builds and writes a markdown/JSON impact report showing how adding a data source changes Babel's compendia."
+ },
+ "src/tools/source_impact_report/cli.py::_build_lookup_context": {
+  "model": "claude-sonnet-5",
+  "summary": "Assembles label lookups, CURIE expander, and clique classifiers the renderer needs to enrich CURIE samples."
+ },
+ "src/tools/source_impact_report/cli.py::_compute_synthetic_diff": {
+  "model": "claude-sonnet-5",
+  "summary": "Runs a pipeline's compute_fn with and without the source and diffs the resulting cliques."
+ },
+ "src/tools/source_impact_report/cli.py::_curies_needing_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Collects every CURIE that will appear in the report so labels are loaded only for what's needed."
+ },
+ "src/tools/source_impact_report/cli.py::_final_compendium_breakdown": {
+  "model": "claude-sonnet-5",
+  "summary": "Counts how many of the source's CURIEs landed in each final compendium file per pipeline."
+ },
+ "src/tools/source_impact_report/cli.py::_git_commit_sha": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the current git HEAD SHA, or \"unknown\" if git is unavailable."
+ },
+ "src/tools/source_impact_report/cli.py::_iter_pipeline_contributions": {
+  "model": "claude-sonnet-5",
+  "summary": "Yields the pipeline config and source CURIEs for each pipeline the source actually contributes to."
+ },
+ "src/tools/source_impact_report/cli.py::_list_source_files": {
+  "model": "claude-sonnet-5",
+  "summary": "Lists non-metadata files in a concords/ or ids/ directory."
+ },
+ "src/tools/source_impact_report/cli.py::_remote_comparison_summary": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads a previous build's compendia and tallies cliques present/missing/net-new for the source."
+ },
+ "src/tools/source_impact_report/cli.py::_run_rumdl_fmt": {
+  "model": "claude-sonnet-5",
+  "summary": "Runs the rumdl formatter on the generated report so it passes markdown lint."
+ },
+ "src/tools/source_impact_report/cli.py::_scan_xref_rows": {
+  "model": "claude-sonnet-5",
+  "summary": "Scans each pipeline's concord files once for rows touching the source's CURIEs."
+ },
+ "src/tools/source_impact_report/cli.py::main": {
+  "model": "claude-sonnet-5",
+  "summary": "Orchestrates the full report-generation flow from parsed args through writing markdown/JSON/detail files."
+ },
+ "src/tools/source_impact_report/cli.py::parse_args": {
+  "model": "claude-sonnet-5",
+  "summary": "Defines and parses the CLI's command-line arguments."
+ },
+ "src/triplestore.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Wraps a SPARQL endpoint client with retrying query execution and query template loading/substitution helpers."
+ },
+ "src/triplestore.py::TripleStore.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Initializes the SPARQLWrapper2 client for a given hostname with a custom User-Agent header."
+ },
+ "src/triplestore.py::TripleStore._dispatch_with_retries": {
+  "model": "claude-sonnet-5",
+  "summary": "Executes the loaded query, retrying on transient HTTP/JSON/OS errors with backoff up to a max attempt count."
+ },
+ "src/triplestore.py::TripleStore._wait_before_retry": {
+  "model": "claude-sonnet-5",
+  "summary": "Logs a warning and sleeps for an exponentially increasing delay before the next retry attempt."
+ },
+ "src/triplestore.py::TripleStore.execute_query": {
+  "model": "claude-sonnet-5",
+  "summary": "Configures and runs a raw SPARQL query with configurable retry limits, returning JSON results."
+ },
+ "src/triplestore.py::TripleStore.get_template": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads a named .sparql file and returns it as a string.Template object."
+ },
+ "src/triplestore.py::TripleStore.get_template_text": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads and returns the raw text content of a named .sparql template file from disk."
+ },
+ "src/triplestore.py::TripleStore.query": {
+  "model": "claude-sonnet-5",
+  "summary": "Runs a query and reshapes the SPARQL bindings into flat lists or dicts of the requested output variables."
+ },
+ "src/triplestore.py::TripleStore.query_template": {
+  "model": "claude-sonnet-5",
+  "summary": "Substitutes inputs into a template string and executes it as a query, returning shaped results."
+ },
+ "src/triplestore.py::TripleStore.query_template_file": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads a named template file and executes it as a query (note: passes args to query in swapped order)."
+ },
+ "src/ubergraph.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Wraps the UberGraph SPARQL endpoint with methods to fetch labels, descriptions, synonyms, subclass hierarchies, xrefs, and matches, and to build concord files."
+ },
+ "src/ubergraph.py::UberGraph.__init__": {
+  "model": "claude-sonnet-5",
+  "summary": "Configures the triplestore client and logger for a given SPARQL endpoint URL; trivial wiring, low test value."
+ },
+ "src/ubergraph.py::UberGraph.__str__": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns a string representation including the SPARQL URL; trivial, low test value."
+ },
+ "src/ubergraph.py::UberGraph.get_all_descriptions": {
+  "model": "claude-sonnet-5",
+  "summary": "Paginates through the whole ontology fetching term descriptions and converts subjects to CURIEs; worth testing the batching/CURIE-fallback logic."
+ },
+ "src/ubergraph.py::UberGraph.get_all_labels": {
+  "model": "claude-sonnet-5",
+  "summary": "Paginates through the whole ontology fetching rdfs:labels and converts subjects to CURIEs; worth testing the batching/CURIE-fallback logic."
+ },
+ "src/ubergraph.py::UberGraph.get_all_synonyms": {
+  "model": "claude-sonnet-5",
+  "summary": "Paginates through all owl:Class terms fetching related/narrow/broad/exact synonyms as triples; worth testing pagination and CURIE conversion."
+ },
+ "src/ubergraph.py::UberGraph.get_direct_superclasses_of": {
+  "model": "claude-sonnet-5",
+  "summary": "Queries the non-redundant graph for the immediate asserted superclasses of a batch of CURIEs; worth testing the empty-input short-circuit and blank-node filtering."
+ },
+ "src/ubergraph.py::UberGraph.get_subclasses_and_close": {
+  "model": "claude-sonnet-5",
+  "summary": "Fetches descendants of an IRI along with any skos:closeMatch/mondo:closeMatch mappings; worth testing result merging and CURIE-conversion fallback."
+ },
+ "src/ubergraph.py::UberGraph.get_subclasses_and_close.text": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds the SPARQL query string for a given close-match predicate; simple string template, low test value on its own."
+ },
+ "src/ubergraph.py::UberGraph.get_subclasses_and_exacts": {
+  "model": "claude-sonnet-5",
+  "summary": "Fetches descendants of an IRI along with exactMatch/equivalentClass mappings across three predicates; worth testing result merging and blank-node filtering."
+ },
+ "src/ubergraph.py::UberGraph.get_subclasses_and_exacts.text": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds the SPARQL query string for a given exact-match predicate; simple string template, low test value on its own."
+ },
+ "src/ubergraph.py::UberGraph.get_subclasses_and_smiles": {
+  "model": "claude-sonnet-5",
+  "summary": "Fetches descendants of a chemical class IRI along with their SMILES strings; worth testing CURIE conversion and missing-SMILES handling."
+ },
+ "src/ubergraph.py::UberGraph.get_subclasses_and_xrefs": {
+  "model": "claude-sonnet-5",
+  "summary": "Fetches descendants of an IRI (via a configurable hierarchy predicate) that have database xrefs, grouped by descendant; worth testing predicate validation and bad-CURIE skipping."
+ },
+ "src/ubergraph.py::UberGraph.get_subclasses_of": {
+  "model": "claude-sonnet-5",
+  "summary": "Fetches all descendants of an IRI under a configurable hierarchy predicate along with labels; worth testing predicate validation and CURIE fallback behavior."
+ },
+ "src/ubergraph.py::UberGraph.is_blank_node": {
+  "model": "claude-sonnet-5",
+  "summary": "Checks whether a CURIE string looks like an UberGraph blank node identifier; simple, worth a quick unit test given its use in filtering logic elsewhere."
+ },
+ "src/ubergraph.py::UberGraph.write_normalized_information_content": {
+  "model": "claude-sonnet-5",
+  "summary": "Downloads normalized information content values in batches and writes them to a TSV file; worth testing the count/pagination and file-writing logic."
+ },
+ "src/ubergraph.py::_assert_known_hierarchy_predicate": {
+  "model": "claude-sonnet-5",
+  "summary": "Validates that a hierarchy predicate is one of the allowed constants before SPARQL interpolation, guarding against injection; important to test for both valid and invalid inputs."
+ },
+ "src/ubergraph.py::_assert_upper_case_prefixes": {
+  "model": "claude-sonnet-5",
+  "summary": "Validates that prefix-filter entries are already upper-case since matching silently fails otherwise; worth testing with mixed-case input."
+ },
+ "src/ubergraph.py::build_sets": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds and writes concord files of equivalent identifier sets for descendants of an IRI, applying prefix filters and predicate/set-type validation; worth testing filtering, sorting, and validation branches."
+ },
+ "src/util.py": {
+  "model": "claude-sonnet-5",
+  "summary": "Grab-bag of shared utilities: logging setup, CURIE/text conversions, resource loading, config access, and biolink model helpers used across the Babel pipeline."
+ },
+ "src/util.py::DataStructure.to_named_tuple": {
+  "model": "claude-sonnet-5",
+  "summary": "Converts a dict into a namedtuple instance; worth a quick test for basic key/value mapping."
+ },
+ "src/util.py::LoggingUtil.init_logging": {
+  "model": "claude-sonnet-5",
+  "summary": "Configures a named logger with console and optional rotating file handlers; test the format selection and file handler wiring."
+ },
+ "src/util.py::Munge.gene": {
+  "model": "claude-sonnet-5",
+  "summary": "Strips a gene identifier down to its trailing path segment when it's an HTTP URL; simple enough but easy to test."
+ },
+ "src/util.py::Resource.deepupdate": {
+  "model": "claude-sonnet-5",
+  "summary": "Recursively merges a source dict/list into a target, with special handling for lists, sets, and name-keyed dict lists; complex branching that warrants tests."
+ },
+ "src/util.py::Resource.get_resource_obj": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads a JSON or YAML resource file by name if it exists, dispatching to the right loader; worth testing missing-file and format dispatch behavior."
+ },
+ "src/util.py::Resource.get_resource_path": {
+  "model": "claude-sonnet-5",
+  "summary": "Resolves a resource name to an absolute path, treating already-absolute paths as-is; small but testable edge case."
+ },
+ "src/util.py::Resource.load_json": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads and parses a JSON file from disk; thin wrapper, low test priority beyond basic happy path."
+ },
+ "src/util.py::Resource.load_yaml": {
+  "model": "claude-sonnet-5",
+  "summary": "Reads and parses a YAML file from disk; thin wrapper, low test priority beyond basic happy path."
+ },
+ "src/util.py::Text.curie_to_obo": {
+  "model": "claude-sonnet-5",
+  "summary": "Converts a CURIE into an OBO PURL URI string; simple format transform worth a test for correctness."
+ },
+ "src/util.py::Text.get_curie": {
+  "model": "claude-sonnet-5",
+  "summary": "Extracts a CURIE string from either a LabeledID or plain string, raising on other types; test the type-dispatch and error path."
+ },
+ "src/util.py::Text.get_prefix": {
+  "model": "claude-sonnet-5",
+  "summary": "Extracts the prefix from a CURIE or LabeledID, raising if no colon is present; test both success and error cases."
+ },
+ "src/util.py::Text.get_prefix_or_none": {
+  "model": "claude-sonnet-5",
+  "summary": "Extracts the uppercase prefix from a CURIE or LabeledID, returning None if there's no colon; test both branches."
+ },
+ "src/util.py::Text.obo_to_curie": {
+  "model": "claude-sonnet-5",
+  "summary": "Converts an OBO-style URL/path ending in CL_0000001 into a CURIE like CL:0000001; test the path/underscore parsing."
+ },
+ "src/util.py::Text.omim_curie": {
+  "model": "claude-sonnet-5",
+  "summary": "Maps a bare OMIM local id to either OMIM or OMIM.PS CURIE depending on a 'PS' prefix; test both branches given real-world ambiguity."
+ },
+ "src/util.py::Text.opt_to_curie": {
+  "model": "claude-sonnet-5",
+  "summary": "Converts many different ontology URL formats into normalized CURIEs via a long if/elif chain; high-value target for tests given its branching complexity."
+ },
+ "src/util.py::Text.path_last": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the last path segment of a slash-delimited string, or the string unchanged; trivial but cheap to test."
+ },
+ "src/util.py::Text.recurie": {
+  "model": "claude-sonnet-5",
+  "summary": "Replaces a CURIE's prefix with a new one (looked up or supplied), preserving LabeledID structure; test the prefix mapping and LabeledID handling."
+ },
+ "src/util.py::Text.short": {
+  "model": "claude-sonnet-5",
+  "summary": "Truncates a stringified object to a limit with an ellipsis, handling falsy input; small but has edge cases worth testing."
+ },
+ "src/util.py::Text.snakify": {
+  "model": "claude-sonnet-5",
+  "summary": "Normalizes text with commas/dashes/whitespace into underscore-separated snake_case; test the character substitution rules."
+ },
+ "src/util.py::Text.un_curie": {
+  "model": "claude-sonnet-5",
+  "summary": "Strips the prefix off a CURIE, returning the local identifier; test with and without a colon present."
+ },
+ "src/util.py::Text.upper_curie": {
+  "model": "claude-sonnet-5",
+  "summary": "Uppercases just the prefix portion of a CURIE, leaving the local id untouched; test with and without a colon."
+ },
+ "src/util.py::_biolink_ref": {
+  "model": "claude-sonnet-5",
+  "summary": "Formats a Biolink version string as a GitHub ref, prefixing with 'v' unless it's already a 40-char git SHA; test both branches."
+ },
+ "src/util.py::ensure_parent_dir": {
+  "model": "claude-sonnet-5",
+  "summary": "Creates the parent directory of a filename if one exists, avoiding an error case for directory-less paths; worth a quick regression test."
+ },
+ "src/util.py::get_biolink_model_toolkit": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a BMT Toolkit pointed at a specific Biolink Model version's YAML on GitHub; mostly a network-dependent wrapper, lower priority for unit tests."
+ },
+ "src/util.py::get_biolink_prefix_map": {
+  "model": "claude-sonnet-5",
+  "summary": "Fetches the Biolink prefix map appropriate to the configured Biolink version, raising for unsupported versions; test the version-branching logic."
+ },
+ "src/util.py::get_config": {
+  "model": "claude-sonnet-5",
+  "summary": "Loads and caches config.yaml contents as a module-level singleton; test the caching behavior across repeated calls."
+ },
+ "src/util.py::get_logger": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns a consistently configured logger writing to stderr, installing shared handlers only once; test handler dedup across multiple calls."
+ },
+ "src/util.py::get_memory_usage_summary": {
+  "model": "claude-sonnet-5",
+  "summary": "Builds a human-readable string of current process memory usage for logging; low test priority, thin wrapper over psutil."
+ },
+ "src/util.py::get_repo_root": {
+  "model": "claude-sonnet-5",
+  "summary": "Returns the repository root path computed from this file's location; test only if path resolution logic changes."
+ },
+ "src/util.py::open_maybe_gzipped": {
+  "model": "claude-sonnet-5",
+  "summary": "Opens a file in text mode, transparently using gzip if the filename ends in .gz; test both gzip and plain-file branches."
+ }
+}
