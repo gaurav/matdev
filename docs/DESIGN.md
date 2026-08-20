@@ -82,18 +82,18 @@ Nobody ships the combination; the data layer is cheap, so building it was the ri
 `catalogs/<name>/labels.json` (curated): `{ id: { summary, model? } }` keyed by module
 path or function id. Never written by `run`/`report`.
 
-## Roadmap (tracked as GitHub issues on gaurav/matdev)
+## Roadmap (GitHub issues #2–#8 on gaurav/matdev)
 
-1. **M2 — PR/branch view:** diff two catalogs (base vs head): tests added/changed/removed,
+1. **M2 — PR/branch view** (#2): diff two catalogs (base vs head): tests added/changed/removed,
    changed functions with no run-phase tests, tests whose coverage footprint changed.
-2. **M3 — fail-first TDD skill:** Claude Code skill that takes a gap id, writes tests,
+2. **M3 — fail-first TDD skill** (#3): Claude Code skill that takes a gap id, writes tests,
    asserts `pytest` fails, then implements; uses testmon for impacted-test selection.
-3. **IntelliJ plugin:** tool window tree + gutter "N tests cover this" from `catalog.json`.
-4. **MCP server / agent skill** exposing catalog queries (Tracey-style).
-5. **Quality axis:** mutmut survivors; direct-vs-incidental coverage heuristic.
-6. **Run Babel's `pipeline`/`network` tiers** locally; add a Snakemake dry-run smoke test
+3. **IntelliJ plugin** (#4): tool window tree + gutter "N tests cover this" from `catalog.json`.
+4. **MCP server / agent skill** (#5) exposing catalog queries (Tracey-style).
+5. **Quality axis** (#6): mutmut survivors; direct-vs-incidental coverage heuristic.
+6. (#7) **Run Babel's `pipeline`/`network` tiers** locally; add a Snakemake dry-run smoke test
    upstream.
-7. **Catalog in the target repo + GitHub Action** (only once M1 proves useful).
+7. (#8) **Catalog in the target repo + GitHub Action** (only once M1 proves useful).
 
 ## Milestone 1 findings
 

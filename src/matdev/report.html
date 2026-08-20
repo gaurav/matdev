@@ -60,13 +60,13 @@ function matches(s){ return !q || s.toLowerCase().includes(q); }
 
 function renderTree(){
   const rec = node => {
-    const kids = Object.values(node.kids).sort((a,b)=>a.name.localeCompare(b.name)).map(rec).filter(Boolean);
+    const kids = Object.values(node.kids).sort((a,b)=>(!!a.file-!!b.file)||a.name.localeCompare(b.name)).map(rec).filter(Boolean);
     const fns = node.fns.filter(fid=>matches(fid)&&(!onlyGaps||status(F[fid])==='untested')).map(fid=>{
       const f=F[fid], st=status(f);
       return `<li><div data-fn="${esc(fid)}"><span class="${st}">●</span> ${esc(f.name)} <span class="n">${f.total_lines} stmts · ${f.tests.length} tests</span></div></li>`;});
     if(!kids.length && !fns.length) return '';
     const s=stats(node);
-    return `<li><details open><summary>${esc(node.name)} ${bar(s)}${node.file?` <a data-mod="${esc(node.file)}">details</a>`:''}</summary><ul>${kids.join('')}${fns.join('')}</ul></details></li>`;
+    return `<li><details ${node.file&&!q?'':'open'}><summary>${esc(node.name)} ${bar(s)}${node.file?` <a data-mod="${esc(node.file)}">details</a>`:''}</summary><ul>${kids.join('')}${fns.join('')}</ul></details></li>`;
   };
   tree.innerHTML = `<ul>${rec(root)}</ul>`;
 }
